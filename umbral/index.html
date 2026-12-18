@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbral, café de especialidad</title>
+<meta name="claude:search" content="Experiencia web en 3D de una cafetería de especialidad imaginaria llamada Umbral. Al hacer scroll, la cámara cruza la puerta y recorre el local: granos que reaccionan al cursor, un tueste que cambia de color, una barra donde se prepara un filtrado, la carta, el horario en vivo, un mapa de la ruta y un formulario de reserva. Estilo nocturno, cálido, con madera de nogal y luz de lámparas.">
+<meta name="theme-color" content="#1b120c">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="button.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand ts-title" href="#inicio" rel="home">Umbral</a>
+  <a class="ts-button small" href="#reservar">Reservar mesa</a>
+</header>
+
+<nav class="rail" aria-label="Recorrido">
+  <ol>
+    <li><a href="#inicio"><span>Puerta</span></a></li>
+    <li><a href="#cruzar"><span>Dentro</span></a></li>
+    <li><a href="#origen"><span>Origen</span></a></li>
+    <li><a href="#tueste"><span>Tueste</span></a></li>
+    <li><a href="#barra"><span>Barra</span></a></li>
+    <li><a href="#carta"><span>Carta</span></a></li>
+    <li><a href="#horario"><span>Horario</span></a></li>
+    <li><a href="#llegar"><span>Cómo llegar</span></a></li>
+    <li><a href="#reservar"><span>Reservar</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="ts-threshold scene" id="inicio" data-scene="0">
+    <h1 class="title ts-title">Umbral</h1>
+    <div class="work"></div>
+    <p class="context reveal">Café de especialidad tostado aquí mismo, en Malasaña. Cruza la puerta y mira cómo se hace tu taza.</p>
+    <div class="action reveal"><a class="ts-button" href="#reservar">Reservar mesa</a><p class="hint" aria-hidden="true">O baja para entrar</p></div>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#inicio" rel="home" aria-current="true">Inicio</a>
+      <a href="#origen">Origen</a>
+      <a href="#tueste">Tueste</a>
+      <a href="#barra">Barra</a>
+      <a href="#carta">Carta</a>
+      <a href="#horario">Horario</a>
+      <a href="#llegar">Cómo llegar</a>
+      <a href="#reservar" data-ts-keep>Reservar</a>
+    </nav>
+  </section>
+
+  <section class="scene right" id="cruzar" data-scene="1">
+    <div class="panel reveal">
+      <h2>Dentro huele a tueste reciente</h2>
+      <p>Lo primero que ves es la barra de nogal, de nueve metros. Al fondo gira el tostador: los martes y los jueves por la mañana tostamos el café de toda la semana.</p>
+      <p class="aside">La entrada está a nivel de calle, sin escalones, y la puerta mide 1,1 m de ancho.</p>
+    </div>
+  </section>
+
+  <section class="scene right" id="origen" data-scene="2">
+    <div class="panel reveal">
+      <h2>Tres fincas, una cosecha cada una</h2>
+      <p>Compramos lotes pequeños a productores con los que hablamos cada año. Pasa el cursor entre los granos y elige una cereza para ver de dónde viene.</p>
+      <div class="choices" role="group" aria-label="Origen">
+        <button type="button" class="chip" data-origin="0" aria-pressed="true">Huila, Colombia</button>
+        <button type="button" class="chip" data-origin="1" aria-pressed="false">Yirgacheffe, Etiopía</button>
+        <button type="button" class="chip" data-origin="2" aria-pressed="false">Cajamarca, Perú</button>
+      </div>
+      <dl class="facts" id="originFacts" aria-live="polite"></dl>
+      <p class="note">Lotes de muestra.</p>
+    </div>
+  </section>
+
+  <section class="scene left" id="tueste" data-scene="3">
+    <div class="panel reveal">
+      <h2>El mismo grano, cuatro tazas distintas</h2>
+      <p>Desliza o sigue bajando: el grano cambia de color igual que en el tambor. Con el ratón puedes arrastrarlo para girarlo.</p>
+      <label class="range" for="roast">
+        <span>Nivel de tueste</span>
+        <input type="range" id="roast" min="0" max="100" value="0" step="1">
+      </label>
+      <ol class="stops" aria-hidden="true"><li>Verde</li><li>Claro</li><li>Medio</li><li>Oscuro</li></ol>
+      <p class="readout" id="roastOut" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="scene left" id="barra" data-scene="4">
+    <div class="panel reveal">
+      <h2>Así se prepara en la barra</h2>
+      <div class="choices" role="group" aria-label="Método">
+        <button type="button" class="chip" data-method="0" aria-pressed="true">V60</button>
+        <button type="button" class="chip" data-method="1" aria-pressed="false">Chemex</button>
+        <button type="button" class="chip" data-method="2" aria-pressed="false">Espresso</button>
+      </div>
+      <p class="dose" id="dose"></p>
+      <ol class="steps" id="steps"></ol>
+      <p class="aside">Sigue bajando y la taza se llena paso a paso. Mueve el cursor sobre el vapor.</p>
+    </div>
+  </section>
+
+  <section class="scene right" id="carta" data-scene="5">
+    <div class="panel reveal">
+      <h2>La carta</h2>
+      <ul class="menu-list" id="menuList"></ul>
+      <p class="note">Precios de muestra.</p>
+    </div>
+  </section>
+
+  <section class="scene left" id="horario" data-scene="6">
+    <div class="panel reveal">
+      <h2>Horario</h2>
+      <p class="live" id="live" aria-live="polite"></p>
+      <table class="hours">
+        <tbody id="hours"></tbody>
+      </table>
+      <p>La cata guiada es los sábados a las 11:00. Cuesta 18 € por persona, dura 75 minutos y hay plazas para 8.</p>
+      <p class="aside">La luz que ves por la ventana sigue la hora de Madrid.</p>
+    </div>
+  </section>
+
+  <section class="scene right" id="llegar" data-scene="7">
+    <div class="panel reveal">
+      <h2>Cómo llegar</h2>
+      <p class="address">Calle de la Tolva 14, Malasaña, Madrid</p>
+      <ol class="route" id="route">
+        <li>Sal del metro por la salida 2 y gira a la izquierda.</li>
+        <li>Camina recto dos calles, hasta la panadería de la esquina.</li>
+        <li>Gira a la derecha. La puerta roja está a 40 m, a tu izquierda.</li>
+      </ol>
+      <p class="aside">Unos 6 minutos a pie. Hay aparcamiento para bicis delante de la puerta.</p>
+    </div>
+  </section>
+
+  <section class="scene left" id="reservar" data-scene="8">
+    <form class="panel reveal book" id="book" novalidate>
+      <h2>Reserva tu mesa</h2>
+      <div class="fields">
+        <label for="bDate"><span>Día</span><input type="date" id="bDate" name="date" required></label>
+        <label for="bTime"><span>Hora</span><select id="bTime" name="time"></select></label>
+      </div>
+      <fieldset class="guests">
+        <legend>Personas</legend>
+        <div class="stepper">
+          <button type="button" id="gMinus" aria-label="Una persona menos">−</button>
+          <output id="gOut" for="bGuests">2</output>
+          <button type="button" id="gPlus" aria-label="Una persona más">+</button>
+        </div>
+        <input type="hidden" id="bGuests" name="guests" value="2">
+      </fieldset>
+      <fieldset class="kind">
+        <legend>Qué quieres</legend>
+        <label><input type="radio" name="kind" id="kBar" value="bar" checked> Mesa en la barra</label>
+        <label><input type="radio" name="kind" id="kCata" value="cata"> Cata guiada del sábado</label>
+      </fieldset>
+      <p class="summary" id="summary" aria-live="polite"></p>
+      <button class="ts-button" type="submit">Preparar reserva</button>
+      <p class="done" id="done" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="ts-title fname">Umbral</p>
+  <p>Calle de la Tolva 14, Madrid</p>
+  <p class="note">Umbral es una cafetería imaginaria, un proyecto conceptual. La dirección, el horario, los lotes y los precios son de muestra. Hecho con Three.js y la fuente Figtree (licencia OFL).</p>
+</footer>
+
+<p class="loading" id="loading">Encendiendo las luces del local…</p>
+
+<script src="ui.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
