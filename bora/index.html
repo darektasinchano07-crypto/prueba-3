@@ -30,9 +30,11 @@
 <section class="hero" id="inicio" aria-labelledby="hero-name">
   <!-- Entrada: el nombre en grande. Al bajar, la portada se abre en forma de arco -->
   <div class="intro" aria-hidden="true">
-    <p class="intro-name" id="intro-name">Bora</p>
-    <p class="intro-line">Bebidas frías y café · Coconut Grove, Miami</p>
-    <p class="intro-hint">Baja para entrar</p>
+    <p class="intro-name" id="intro-name"><span class="ch"><span class="ch-in">B</span></span><span class="ch"><span class="ch-in">o</span></span><span class="ch"><span class="ch-in">r</span></span><span class="ch"><span class="ch-in">a</span></span></p>
+    <div class="intro-foot">
+      <p class="intro-line">Bebidas frías y café · Coconut Grove, Miami</p>
+      <p class="intro-hint">Baja para entrar</p>
+    </div>
   </div>
   <div class="hero-stage" id="hero-stage">
     <!-- Texto gigante que se desliza por detrás -->
@@ -79,10 +81,11 @@
     <p class="section-lead">Cafés calientes y fríos, tés y shakes. Todo se prepara cuando lo pides.</p>
   </div>
   <div class="filters" role="group" aria-label="Filtrar la carta">
-    <button class="chip is-on" data-filter="todo" aria-pressed="true">Todo</button>
-    <button class="chip" data-filter="cafe" aria-pressed="false">Cafés</button>
-    <button class="chip" data-filter="te" aria-pressed="false">Tés</button>
-    <button class="chip" data-filter="shake" aria-pressed="false">Shakes</button>
+    <span class="chip-glide" aria-hidden="true"></span>
+    <button class="chip is-on" data-filter="todo" aria-pressed="true">Todo <span class="count">16</span></button>
+    <button class="chip" data-filter="cafe" aria-pressed="false">Cafés <span class="count"></span></button>
+    <button class="chip" data-filter="te" aria-pressed="false">Tés <span class="count"></span></button>
+    <button class="chip" data-filter="shake" aria-pressed="false">Shakes <span class="count"></span></button>
   </div>
   <ul class="grid" id="grid"></ul>
   <p class="note">Precios de ejemplo.</p>
@@ -124,7 +127,7 @@
 
 <!-- ============ 4. VISÍTANOS ============ -->
 <section class="visit" id="visitanos" aria-labelledby="visit-title">
-  <h2 class="visit-title" id="visit-title">Nos vemos en el Grove</h2>
+  <h2 class="visit-title" id="visit-title">Nos vemos<br> en el Grove</h2>
   <div class="visit-grid">
     <div class="visit-info">
       <div class="info-block">

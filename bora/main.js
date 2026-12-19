@@ -15,6 +15,10 @@
   /* ---------------------------------------------------------------
      A. Scroll suave con Lenis
      --------------------------------------------------------------- */
+  // Siempre empezar arriba: si el navegador recuerda el scroll, la entrada se vería a medias
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash === '#inicio' || !location.hash) window.scrollTo(0, 0);
+
   let lenis = null;
   if (!reduced && window.Lenis) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
@@ -27,7 +31,9 @@
     const target = $(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: target.id === 'inicio' ? 0 : -60, duration: 1.4 });
+    const top = target.id === 'inicio' ? 0 : target;
+    if (lenis) lenis.scrollTo(top, { offset: top === 0 ? 0 : -60, duration: 1.4 });
+    else if (top === 0) window.scrollTo(0, 0);
     else target.scrollIntoView();
     history.replaceState(null, '', a.getAttribute('href'));
   }));
@@ -265,42 +271,60 @@
   if (reduced) {
     intro.hidden = true;
   } else {
-    const letters = SplitText.create('#intro-name', { type: 'chars' }).chars;
-    const phone = matchMedia('(max-width: 680px)').matches;
-    // El arco empieza pequeño, como una puerta al fondo de la pantalla.
-    // Se mide en píxeles porque la portada puede ser más alta que la pantalla.
-    const side = phone ? 18 : 37, r = phone ? '40vw' : '14vw';
-    // En ordenador el arco baja hasta el borde; en el móvil enmarca el vaso
-    const archBottom = () => {
-      if (!phone) return Math.min(stage.offsetHeight, innerHeight);
-      const d = $('#hero-drink');
-      return d.offsetTop + d.offsetHeight;
-    };
-    const archAt = top => `inset(${Math.round(top)}px ${side}% ${Math.round(stage.offsetHeight - archBottom())}px ${side}% round ${r} ${r} 0vw 0vw)`;
-    const arch = () => archAt(phone ? Math.max(innerHeight * .2, archBottom() - innerHeight * .36) : innerHeight * .46);
-    const open = 'inset(0px 0% 0px 0% round 0vw 0vw 0vw 0vw)';
+    // Cada letra tiene dos capas: .ch-in entra al cargar, .ch sale al hacer scroll.
+    // Así las dos animaciones nunca se pisan.
+    const outer = $$('#intro-name .ch'), inner = $$('#intro-name .ch-in');
+    const phoneMQ = matchMedia('(max-width: 680px)');
+
+    // El arco se dibuja en cada fotograma a partir de dos números:
+    //   door.load  0 → 1  la puerta se entreabre al cargar
+    //   door.open  0 → 1  la puerta se abre del todo con el scroll
+    // y del tamaño REAL de la pantalla en ese momento. Si la ventana cambia
+    // de tamaño (por ejemplo al abrir un panel), el arco se recoloca solo.
+    const door = { load: 0, open: 0 };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function drawDoor() {
+      const phone = phoneMQ.matches;
+      const vh = innerHeight, vw = innerWidth, h = stage.offsetHeight;
+      // Dónde acaba el arco por abajo: el borde de la pantalla (o el vaso en el móvil)
+      const drink = $('#hero-drink');
+      const bottom = phone ? Math.min(h, drink.offsetTop + drink.offsetHeight) : Math.min(h, vh);
+      const shut = bottom;                                             // puerta cerrada: altura 0
+      const ajar = phone ? Math.max(vh * .2, bottom - vh * .36) : vh * .46; // entreabierta
+      const side = phone ? 18 : 37;                                    // % a cada lado
+      const r = (phone ? .4 : .14) * vw;                               // radio del arco
+      const o = door.open;
+      const top = lerp(lerp(shut, ajar, door.load), 0, o);
+      const bot = lerp(h - bottom, 0, o);
+      const sd = lerp(side, 0, o), rr = lerp(r, 0, o);
+      stage.style.clipPath = `inset(${top.toFixed(1)}px ${sd.toFixed(2)}% ${bot.toFixed(1)}px ${sd.toFixed(2)}% round ${rr.toFixed(1)}px ${rr.toFixed(1)}px 0px 0px)`;
+    }
+    drawDoor();
+    addEventListener('resize', drawDoor);
+    ScrollTrigger.addEventListener('refresh', drawDoor);
     gsap.set('.nav .brand', { opacity: 0 });
 
-    // Al cargar: las letras suben y la puerta se abre un poco
-    gsap.from(letters, { yPercent: 115, rotation: i => (i - 1.5) * 10, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .08, delay: .15 });
-    gsap.fromTo(stage, { clipPath: archAt(archBottom()) }, { clipPath: arch(), duration: 1.4, ease: 'expo.out', delay: .45 });
+    // Al cargar: las letras suben y la puerta se entreabre
+    gsap.from(inner, { yPercent: 115, rotation: i => (i - 1.5) * 10, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .08, delay: .15 });
+    gsap.to(door, { load: 1, duration: 1.4, ease: 'expo.out', delay: .45, onUpdate: drawDoor });
     gsap.from('.intro-line, .intro-hint', { y: 20, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: .8 });
     gsap.from('.nav nav, .nav .btn', { y: -24, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .2 });
 
     // Al hacer scroll: el arco crece hasta llenar la pantalla
-    // y las letras salen hacia fuera dibujando un arco
+    // y las letras salen hacia fuera dibujando un arco.
+    // Todo con valores de inicio fijos (fromTo) para que nada se "olvide" al recalcular.
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', scrub: .8, pin: true, anticipatePin: 1, invalidateOnRefresh: true }
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', scrub: .8, pin: true, anticipatePin: 1 }
     });
-    tl.fromTo(stage, { clipPath: arch }, { clipPath: open, ease: 'power2.inOut', duration: 1, immediateRender: false }, 0)
-      .to(letters, {
-        x: i => (i - 1.5) * (phone ? 30 : 42) + 'vw',
+    tl.fromTo(door, { open: 0 }, { open: 1, ease: 'power2.inOut', duration: 1, onUpdate: drawDoor }, 0)
+      .fromTo(outer, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 }, {
+        x: i => (i - 1.5) * (phoneMQ.matches ? 30 : 42) + 'vw',
         y: i => -(2.2 - Math.abs(i - 1.5)) * 22 + 'vh',
         rotation: i => (i - 1.5) * 38,
         scale: 1.5, opacity: 0, ease: 'power2.in', duration: .75
       }, 0)
-      .to('.intro-line, .intro-hint', { y: -30, opacity: 0, duration: .25 }, 0)
-      .to('.nav .brand', { opacity: 1, duration: .15 }, .85)
+      .fromTo('.intro-foot', { y: 0, opacity: 1 }, { y: -30, opacity: 0, duration: .25 }, 0)
+      .fromTo('.nav .brand', { opacity: 0 }, { opacity: 1, duration: .15 }, .85)
       .call(enterHero, null, .7)
       .to({}, { duration: .25 }); // un respiro con la portada abierta antes de seguir
   }
@@ -340,38 +364,88 @@
 
     // Tarjetas: aparecen en cascada al llegar
     gsap.set(cards, { y: 80, opacity: 0, rotation: 2 });
-    ScrollTrigger.batch(cards, {
+    var cardReveal = ScrollTrigger.batch(cards, {
       start: 'top 92%',
       onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, rotation: 0, duration: .9, ease: 'power3.out', stagger: .08, overwrite: true })
     });
 
-    // Inclinación 3D siguiendo el ratón
+    // Inclinación 3D siguiendo el ratón. Se inclina solo la imagen de la tarjeta,
+    // así no choca con la animación de los filtros, que mueve la tarjeta entera.
     if (matchMedia('(pointer: fine)').matches) cards.forEach(card => {
-      const rx = gsap.quickTo(card, 'rotationX', { duration: .5, ease: 'power3' });
-      const ry = gsap.quickTo(card, 'rotationY', { duration: .5, ease: 'power3' });
-      gsap.set(card, { transformPerspective: 800 });
+      const art = card.querySelector('.card-art');
+      const rx = gsap.quickTo(art, 'rotationX', { duration: .5, ease: 'power3' });
+      const ry = gsap.quickTo(art, 'rotationY', { duration: .5, ease: 'power3' });
+      gsap.set(art, { transformPerspective: 700 });
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
-        ry(((e.clientX - r.left) / r.width - .5) * 14);
-        rx(-((e.clientY - r.top) / r.height - .5) * 14);
+        ry(((e.clientX - r.left) / r.width - .5) * 18);
+        rx(-((e.clientY - r.top) / r.height - .5) * 18);
       });
       card.addEventListener('pointerleave', () => { rx(0); ry(0); });
     });
   }
 
-  // Filtros: las tarjetas se reordenan animadas con Flip
-  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter;
-    $$('.chip').forEach(c => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
-    const state = Flip.getState(cards);
-    cards.forEach(c => { c.hidden = !(f === 'todo' || c.dataset.type === f); });
-    if (reduced) return;
-    gsap.set(cards, { opacity: 1, y: 0, rotation: 0 });
-    Flip.from(state, {
-      duration: .7, ease: 'power3.inOut', stagger: .03, absolute: true,
-      onEnter: els => gsap.fromTo(els, { opacity: 0, scale: .8, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .6, ease: 'back.out(1.6)', stagger: .04 }),
-      onComplete: () => ScrollTrigger.refresh()
+  // Filtros
+  const chips = $$('.chip');
+  const filtersEl = $('.filters');
+  const chipGlide = $('.chip-glide');
+  chips.forEach(c => { c.querySelector('.count').textContent = cards.filter(k => c.dataset.filter === 'todo' || k.dataset.type === c.dataset.filter).length; });
+
+  // La píldora oscura se desliza hasta el filtro activo
+  const moveGlide = (chip, animate) => {
+    const v = { x: chip.offsetLeft, y: chip.offsetTop, width: chip.offsetWidth, height: chip.offsetHeight };
+    if (animate && !reduced) gsap.to(chipGlide, { ...v, duration: .55, ease: 'elastic.out(1, .75)', overwrite: true });
+    else gsap.set(chipGlide, v);
+  };
+  filtersEl.classList.add('has-glide');
+  moveGlide($('.chip.is-on'), false);
+  new ResizeObserver(() => moveGlide($('.chip.is-on'), false)).observe(filtersEl);
+
+  // Las tarjetas que sobran se van, las que quedan se recolocan y las nuevas entran.
+  // Si pulsas otro filtro a mitad, la animación anterior se termina al instante
+  // (nada se queda a medias ni encima de otra cosa).
+  let running = [];
+  const finish = () => {
+    // Terminar una animación puede lanzar la siguiente; se repite hasta que no quede ninguna
+    while (running.length) { const list = running; running = []; list.forEach(t => t.progress(1).kill()); }
+  };
+  function applyFilter(f) {
+    const fits = c => f === 'todo' || c.dataset.type === f;
+    if (reduced) { cards.forEach(c => { c.hidden = !fits(c); }); ScrollTrigger.refresh(); return; }
+    finish();
+    // Desde el primer filtro, las tarjetas ya no esperan al scroll para aparecer
+    if (cardReveal) { cardReveal.forEach(t => t.kill()); cardReveal = null; }
+    gsap.killTweensOf(cards);
+    gsap.set(cards, { opacity: 1, y: 0, rotation: 0, scale: 1 });
+
+    const before = cards.filter(c => !c.hidden);
+    const leaving = before.filter(c => !fits(c));
+    const staying = before.filter(fits);
+    const entering = cards.filter(c => c.hidden && fits(c));
+    grid.style.minHeight = grid.offsetHeight + 'px'; // la página no salta mientras cambia
+
+    const out = gsap.to(leaving, {
+      opacity: 0, scale: .9, y: 16, duration: leaving.length ? .24 : 0, ease: 'power2.in', stagger: .015,
+      onComplete: () => {
+        const state = Flip.getState(staying);
+        cards.forEach(c => { c.hidden = !fits(c); });
+        gsap.set(leaving, { clearProps: 'opacity,scale,y,transform' });
+        const move = Flip.from(state, { targets: staying, duration: .6, ease: 'power3.inOut', stagger: .02 });
+        const come = gsap.fromTo(entering, { opacity: 0, y: 40, scale: .92 }, {
+          opacity: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(1.5)', stagger: .05, delay: .08
+        });
+        const done = gsap.delayedCall(.75, () => { grid.style.minHeight = ''; ScrollTrigger.refresh(); });
+        running.push(move, come, done);
+      }
     });
+    running.push(out);
+  }
+
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    if (chip.classList.contains('is-on')) return;
+    chips.forEach(c => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
+    moveGlide(chip, true);
+    applyFilter(chip.dataset.filter);
   }));
 
   /* ---------------------------------------------------------------
@@ -439,8 +513,14 @@
     steps.forEach(s => s.classList.add('is-on'));
   } else {
     gsap.set(routes, { drawSVG: '0%' });
-    // Cada punto crece desde su sitio exacto en el mapa
-    pins.forEach((p, k) => gsap.set(p, { opacity: 0, scale: 0, svgOrigin: `${ORIGINS[k].x} ${ORIGINS[k].y}` }));
+    // Cada punto crece en su sitio: se anima el radio del círculo, no el grupo,
+    // así el punto y su nombre nunca se mueven de donde termina la ruta
+    const dot = p => p.querySelector('circle'), label = p => p.querySelector('text');
+    pins.forEach(p => { gsap.set(dot(p), { attr: { r: 0 } }); gsap.set(label(p), { opacity: 0 }); });
+    const pinIn = (p, d = .25) => [
+      [dot(p), { attr: { r: 5 }, duration: d, ease: 'back.out(4)' }],
+      [label(p), { opacity: 1, duration: d }]
+    ];
 
     const mm = gsap.matchMedia();
     // Pantallas grandes: la sección se queda fija y avanzas por los 3 orígenes
@@ -450,14 +530,15 @@
           trigger: '.origins', start: 'top top', end: '+=220%', scrub: .6, pin: '.origins-pin',
           onUpdate: self => {
             const n = Math.min(2, Math.floor(self.progress * 3.2));
-            steps.forEach((s, k) => { s.classList.toggle('is-on', k <= n && self.progress > .04); s.classList.toggle('is-current', k === n); });
+            steps.forEach((s, k) => { s.classList.toggle('is-on', k <= n && self.progress > .12); s.classList.toggle('is-current', k === n); });
           }
         }
       });
-      tl.from('#land', { opacity: 0, scale: .96, transformOrigin: '50% 50%', duration: .5 })
+      tl.from('#land', { opacity: 0, duration: .5 })
         .from(homePin, { opacity: 0, duration: .2 }, '<.2');
       ORIGINS.forEach((o, k) => {
-        tl.to(pins[k], { opacity: 1, scale: 1, duration: .25, ease: 'back.out(3)' })
+        const [[c, cv], [t, tv]] = pinIn(pins[k]);
+        tl.to(c, cv).to(t, tv, '<')
           .to(routes[k], { drawSVG: '100%', duration: .7, ease: 'power1.inOut' }, '<.1')
           .to({}, { duration: .3 });
       });
@@ -466,7 +547,7 @@
     mm.add('(max-width: 1020px)', () => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: '.origins-map', start: 'top 75%' } });
       tl.from('#land', { opacity: 0, duration: .6 });
-      ORIGINS.forEach((o, k) => tl.to(pins[k], { opacity: 1, scale: 1, duration: .3, ease: 'back.out(3)' }).to(routes[k], { drawSVG: '100%', duration: .7 }, '<'));
+      ORIGINS.forEach((o, k) => { const [[c, cv], [t, tv]] = pinIn(pins[k], .3); tl.to(c, cv).to(t, tv, '<').to(routes[k], { drawSVG: '100%', duration: .7 }, '<'); });
       steps.forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 80%', onEnter: () => s.classList.add('is-on') }));
     });
   }

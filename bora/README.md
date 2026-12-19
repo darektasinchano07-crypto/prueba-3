@@ -24,6 +24,6 @@ Precios, horario, teléfono, redes y dirección son de ejemplo.
 ## Librerías y fuentes
 
 - GSAP 3.15.1 con ScrollTrigger, Flip, SplitText y DrawSVG (licencia estándar gratuita de GSAP) y Lenis 1.3.32 (MIT), en `vendor/`.
-- Fuentes Unbounded (logo), Bodoni Moda e Instrument Sans (SIL Open Font License), en `fonts/`. Unbounded sustituye a Borsen, que es de pago: si tienes su archivo, cámbialo en `fonts/fonts.css`.
+- Fuentes Unbounded (logo), Fraunces (títulos de las secciones), Bodoni Moda (portada) e Instrument Sans (textos), todas con SIL Open Font License, en `fonts/`. Unbounded sustituye a Borsen y Fraunces a Liber, que son de pago: si tienes sus archivos, cámbialos en `fonts/fonts.css` y en las variables `--logo` y `--title` de `styles.css`.
 - Mapa de calles con datos de Overture Maps (incluye OpenStreetMap, licencia ODbL).
 - Mapa de puntos generado con world-atlas (Natural Earth, dominio público).
