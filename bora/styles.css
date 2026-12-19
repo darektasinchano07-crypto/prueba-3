@@ -360,6 +360,9 @@ button { font: inherit; color: inherit; }
 
 .footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: baseline; padding: 30px var(--pad) 40px; background: var(--cream); border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; }
 .footer .brand { color: var(--ink); font-size: 26px; margin-right: auto; }
+.footer .legal { display: flex; flex-wrap: wrap; gap: 6px 18px; width: 100%; font-size: 14px; }
+.footer .legal a { color: var(--ink-soft); text-underline-offset: 3px; }
+.footer .legal .pending { font-size: 11px; color: #b3541e; letter-spacing: .02em; }
 
 /* ===================================================================
    MÓVIL Y TABLETA

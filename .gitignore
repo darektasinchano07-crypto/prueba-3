@@ -1,1 +1,6 @@
 .taste-skill/
+
+# Claves y secretos: nunca se suben a git
+.env
+.env.*
+!.env.example

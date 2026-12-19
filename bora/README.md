@@ -27,3 +27,11 @@ Precios, horario, teléfono, redes y dirección son de ejemplo.
 - Fuentes Unbounded (logo), Fraunces (títulos de las secciones), Bodoni Moda (portada) e Instrument Sans (textos), todas con SIL Open Font License, en `fonts/`. Unbounded sustituye a Borsen y Fraunces a Liber, que son de pago: si tienes sus archivos, cámbialos en `fonts/fonts.css` y en las variables `--logo` y `--title` de `styles.css`.
 - Mapa de calles con datos de Overture Maps (incluye OpenStreetMap, licencia ODbL).
 - Mapa de puntos generado con world-atlas (Natural Earth, dominio público).
+
+## Seguridad
+
+- No hay claves ni contraseñas en el código. Si algún día hacen falta, van en un archivo `.env` (ignorado por git); `.env.example` explica cómo.
+- `_headers` tiene las cabeceras de seguridad (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy). Netlify y Cloudflare Pages lo leen tal cual; en otro hosting hay que copiarlas a su configuración.
+- La web no tiene formularios ni pagos. Si se añade un formulario, hay que validarlo en el servidor y ponerle anti-spam.
+- Librerías revisadas con `npm audit`: GSAP 3.15.1 y Lenis 1.3.32, sin vulnerabilidades conocidas.
+- Los enlaces de Privacidad, Cookies y Aviso legal del pie de página están marcados como [PENDIENTE].
