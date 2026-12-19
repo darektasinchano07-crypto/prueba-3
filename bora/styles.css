@@ -264,7 +264,6 @@ button { font: inherit; color: inherit; }
   position: relative; display: flex; flex-direction: column;
   background: var(--paper); border-radius: var(--radius); padding: 14px 14px 20px;
   border: 1px solid rgba(27, 20, 15, .06);
-  transform-style: preserve-3d;
 }
 .card[hidden] { display: none; }
 .card-art {
