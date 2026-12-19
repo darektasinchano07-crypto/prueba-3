@@ -264,8 +264,9 @@
     makeParticles(d, true);
     enterCup(cupFloat.querySelector('svg'), true);
     enterText(true);
-    gsap.from('.hero-kicker, .ing-title, .buy, .hero-copy .btn', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .3 });
-    gsap.from('.pick-title, .thumb, .pick-hint', { x: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .06, delay: .35 });
+    gsap.fromTo('.hero-kicker, .ing-title, .buy, .hero-copy .btn', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .08, delay: .3 });
+    // fromTo: el final está fijado (x: 0), así las miniaturas siempre acaban en su sitio
+    gsap.fromTo('.pick-title, .thumb, .pick-hint', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .06, delay: .35 });
   }
 
   if (reduced) {

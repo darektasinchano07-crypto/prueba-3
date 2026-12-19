@@ -381,7 +381,7 @@ button { font: inherit; color: inherit; }
   .nav { gap: 16px; }
   .nav nav { display: none; }
   .nav .btn { margin-left: auto; }
-  .hero-stage { grid-template-columns: 1fr; grid-template-areas: "drink" "copy" "pick"; gap: 10px; padding: 84px 20px 80px; }
+  .hero-stage { grid-template-columns: 1fr; grid-template-areas: "drink" "copy"; gap: 10px; padding: 84px 20px 80px; }
   .hero-drink { --h: 44svh; }
   .hero-name { min-height: 0; font-size: 58px; }
   .intro-name { top: 11%; }
@@ -391,9 +391,12 @@ button { font: inherit; color: inherit; }
   .sizes.is-off { display: none; }
   .hero-desc { min-height: 0; }
   .ing-list { min-height: 0; margin-bottom: 26px; }
-  .hero-pick { margin-top: 14px; }
-  .pick-title { font-size: 22px; margin-bottom: 14px; }
-  .thumbs { grid-template-columns: repeat(4, 1fr); }
+  /* En el móvil las bebidas destacadas van en columna, a la derecha del vaso */
+  .hero-pick { grid-area: drink; justify-self: end; align-self: center; margin: 0 -8px 0 0; }
+  .pick-title, .pick-hint { display: none; }
+  .thumbs { grid-template-columns: 56px; gap: 10px; }
+  .thumb { border-radius: 14px; padding: 6px 3px 3px; }
+  .thumb[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
   .particle { width: 44px; height: 44px; }
   .flower.f-hide-sm { display: none; }
   .flower { --fk: 1.9; }
