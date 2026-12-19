@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bora · Bebidas frías y café en Coconut Grove, Miami</title>
+<meta name="claude:search" content="Web de prueba de una sola página para una cafetería imaginaria llamada Bora. Arriba eliges entre cuatro bebidas frías (iced matcha, iced coffee, shake de pistacho y de maracuyá) y cada una entra animada con sus ingredientes; después vienen la carta con filtros, la historia, un mapa de puntos con el origen del café y el té, y la dirección. Estilo oscuro y elegante con tipografía serif, vasos dibujados y colores que cambian con cada bebida.">
+
+<meta name="description" content="Bora es una cafetería en Coconut Grove, Miami. Iced matcha, iced coffee, shakes de pistacho y maracuyá, cafés de Colombia y Kenia y tés de Shanghái.">
+<meta name="theme-color" content="#0e1610">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ 0. BARRA DE NAVEGACIÓN ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" rel="home">Bora</a>
+  <nav aria-label="Secciones">
+    <a href="#carta">Carta</a>
+    <a href="#historia">Historia</a>
+    <a href="#visitanos">Visítanos</a>
+  </nav>
+  <a class="btn btn-small" href="#visitanos">Cómo llegar</a>
+</header>
+
+<main>
+
+<!-- ============ 1. PORTADA: 4 BEBIDAS DESTACADAS ============ -->
+<section class="hero" id="inicio" aria-labelledby="hero-name">
+  <div class="hero-stage">
+    <!-- Texto gigante que se desliza por detrás -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- Columna izquierda: nombre e ingredientes -->
+    <div class="hero-copy" aria-live="polite">
+      <p class="hero-kicker">Hecho al momento en Coconut Grove</p>
+      <h1 class="hero-name" id="hero-name">Iced Matcha</h1>
+      <p class="hero-desc" id="hero-desc"></p>
+      <h2 class="ing-title">Ingredientes</h2>
+      <ul class="ing-list" id="hero-ing"></ul>
+      <a class="btn" href="#carta">Ver toda la carta</a>
+    </div>
+
+    <!-- Centro: la bebida -->
+    <div class="hero-drink" id="hero-drink">
+      <div class="particles" id="particles" aria-hidden="true"></div>
+      <div class="cup-wrap" id="hero-cup"></div>
+    </div>
+
+    <!-- Derecha: selector -->
+    <div class="hero-pick">
+      <p class="pick-title">Servido frío, hecho a tu gusto</p>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Elige una bebida"></div>
+      <p class="pick-hint">Toca una bebida para verla</p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#carta" aria-label="Bajar a la carta"><span></span></a>
+</section>
+
+<!-- ============ 2. CATÁLOGO ============ -->
+<section class="catalog" id="carta" aria-labelledby="carta-title">
+  <div class="catalog-head">
+    <h2 class="section-title" id="carta-title">La carta</h2>
+    <p class="section-lead">Cafés calientes y fríos, tés y shakes. Todo se prepara cuando lo pides.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrar la carta">
+    <button class="chip is-on" data-filter="todo" aria-pressed="true">Todo</button>
+    <button class="chip" data-filter="cafe" aria-pressed="false">Cafés</button>
+    <button class="chip" data-filter="te" aria-pressed="false">Tés</button>
+    <button class="chip" data-filter="shake" aria-pressed="false">Shakes</button>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <p class="note">Precios de ejemplo.</p>
+</section>
+
+<!-- ============ 3. HISTORIA Y ORIGEN ============ -->
+<section class="story" id="historia" aria-labelledby="historia-title">
+  <h2 class="section-title" id="historia-title">Nuestra historia</h2>
+  <p class="story-text" id="story-text">
+    Bora empezó con una barra pequeña y una idea sencilla: que una bebida fría se haga con el mismo cuidado que un buen espresso.
+    Molemos el café cada mañana, batimos el matcha a mano y exprimimos la fruta en el momento.
+    Buscamos cada ingrediente en su origen y lo traemos hasta Coconut Grove.
+  </p>
+</section>
+
+<section class="origins" id="origen" aria-labelledby="origen-title">
+  <div class="origins-pin">
+    <div class="origins-map" aria-hidden="true">
+      <svg viewBox="180 90 720 250" id="map">
+        <path class="land" id="land"/>
+        <g id="routes"></g>
+        <g id="pins"></g>
+      </svg>
+    </div>
+    <div class="origins-steps">
+      <h2 class="section-title small" id="origen-title">De dónde viene</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. VISÍTANOS ============ -->
+<section class="visit" id="visitanos" aria-labelledby="visit-title">
+  <h2 class="visit-title" id="visit-title">Nos vemos en el Grove</h2>
+  <div class="visit-grid">
+    <div class="visit-info">
+      <div class="info-block">
+        <h3>Dirección</h3>
+        <p>Grand Ave, Coconut Grove<br>Miami, FL 33133</p>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.7277,-80.2410" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="info-block">
+        <h3>Horario</h3>
+        <dl class="hours">
+          <div><dt>Lunes a viernes</dt><dd>7:00 – 19:00</dd></div>
+          <div><dt>Sábado y domingo</dt><dd>8:00 – 20:00</dd></div>
+        </dl>
+      </div>
+      <div class="info-block">
+        <h3>Contacto</h3>
+        <p><a class="link" href="tel:+13055550142">(305) 555-0142</a></p>
+        <ul class="socials">
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Bora">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg>@bora.cafe</a></li>
+          <li><a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Bora">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/></svg>@bora.cafe</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="visit-map">
+      <iframe title="Mapa de Bora en Coconut Grove" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-80.2475%2C25.7238%2C-80.2345%2C25.7316&amp;layer=mapnik&amp;marker=25.7277%2C-80.2410"></iframe>
+      <span class="map-pin" aria-hidden="true">Bora</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span class="brand">Bora</span>
+  <span>Coconut Grove, Miami</span>
+  <span>Sitio de prueba · datos de ejemplo</span>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="map-dots.js"></script>
+<script src="drinks.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

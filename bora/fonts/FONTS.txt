@@ -1,0 +1,4 @@
+Bodoni Moda: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+Instrument Sans: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+Both fonts are licensed under the SIL Open Font License 1.1, full text in OFL.txt.
