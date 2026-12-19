@@ -46,7 +46,7 @@ window.FEATURED = [
     sizes: [[12, 6.25], [16, 7.25], [20, 8.25]],
     theme: { bg: '#1a1007', glow: '#5a3410', accent: '#f4b63c' },
     cup: { kind: 'shake', stops: [['0', '#f7c74c'], ['.55', '#f3a83a'], ['1', '#e9852b']], cream: '#fbf3df', seeds: true, straw: '#3a2414' },
-    particles: ['passion', 'hibiscus', 'seed', 'passion', 'hibiscus', 'seed', 'passion']
+    particles: ['passion', 'seed', 'passion', 'seed', 'seed', 'passion', 'seed']
   }
 ];
 
