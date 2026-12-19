@@ -447,7 +447,7 @@ button { font: inherit; color: inherit; }
   .hero-copy > * { position: relative; z-index: 2; }
   .buy { display: contents; }
   .sizes { position: absolute; z-index: 3; left: 16px; top: 92px; scale: .82; transform-origin: 0 0; }
-  .price { position: absolute; z-index: 3; left: 20px; top: calc(84px + 44svh - 92px); flex-direction: column; gap: 2px; font-size: 30px; }
+  .price { position: absolute; z-index: 3; left: 20px; top: calc(84px + 44svh - 46px); gap: 8px; font-size: 30px; }
 
   /* Mapa pequeño al lado de Contacto */
   .visit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 34px; align-items: start; }
