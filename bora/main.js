@@ -7,10 +7,15 @@
 (() => {
   'use strict';
   gsap.registerPlugin(ScrollTrigger, Flip, SplitText, DrawSVGPlugin);
+  // En el móvil, la barra del navegador aparece y desaparece al hacer scroll: no recalcular por eso
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Las animaciones se ven siempre, también con "Reducir movimiento" activado en el móvil
+  // (antes la web se quedaba quieta). Con esa opción solo se quita el scroll suave.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false;
 
   /* ---------------------------------------------------------------
      A. Scroll suave con Lenis
@@ -20,7 +25,7 @@
   if (location.hash === '#inicio' || !location.hash) window.scrollTo(0, 0);
 
   let lenis = null;
-  if (!reduced && window.Lenis) {
+  if (!calm && window.Lenis) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
