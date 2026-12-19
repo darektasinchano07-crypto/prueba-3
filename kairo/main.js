@@ -3,11 +3,11 @@
    ============================================================ */
 const CONTACTO = {
   // Número de WhatsApp con prefijo de país, solo dígitos (ej. 34600111222)
-  whatsapp: "000000000",
+  whatsapp: "34612345678",
   // Mensaje que aparece escrito al abrir WhatsApp
   mensaje: "Hola Kairo Studios, me gustaría una web para mi negocio.",
   // Tu correo
-  email: "tucorreo@ejemplo.com",
+  email: "hola@kairostudios.com",
   asunto: "Quiero una web",
 };
 
