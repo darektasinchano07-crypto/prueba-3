@@ -436,3 +436,25 @@ button { font: inherit; color: inherit; }
   /* Con "Reducir movimiento" el texto gigante de fondo va más lento */
   .marquee-track { animation-duration: 90s; }
 }
+
+/* ===================================================================
+   SOLO TELÉFONO: tallas, precio y mapa recolocados
+   =================================================================== */
+@media (max-width: 680px) {
+  /* Tallas arriba a la izquierda del vaso y precio abajo a la izquierda.
+     La portada es la referencia de posición (no el bloque de texto). */
+  .hero-copy { position: static; }
+  .hero-copy > * { position: relative; z-index: 2; }
+  .buy { display: contents; }
+  .sizes { position: absolute; z-index: 3; left: 16px; top: 92px; scale: .82; transform-origin: 0 0; }
+  .price { position: absolute; z-index: 3; left: 20px; top: calc(84px + 44svh - 92px); flex-direction: column; gap: 2px; font-size: 30px; }
+
+  /* Mapa pequeño al lado de Contacto */
+  .visit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 34px; align-items: start; }
+  .visit-info { display: contents; }
+  .visit-info .info-block { grid-column: 1 / -1; }
+  .visit-info .info-block:last-child { grid-column: 1; }
+  .visit-map { grid-column: 2; align-self: center; min-height: 0; aspect-ratio: 1; border-radius: 18px; }
+  .visit-map .m-bay { display: none; }
+  .map-credit { left: 6px; right: 6px; bottom: 6px; padding: 2px 5px; font-size: 8px; line-height: 1.2; text-align: center; }
+}
