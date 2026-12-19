@@ -43,6 +43,12 @@
     history.replaceState(null, '', a.getAttribute('href'));
   }));
 
+  // Hibisco en la A del logo: gira despacio y se mece
+  const brandLink = $('.nav .brand');
+  brandLink.insertAdjacentHTML('beforeend', `<span class="brand-flower" aria-hidden="true">${hibiscusSVG('red', { drops: false })}</span>`);
+  gsap.to('.brand-flower', { rotation: 14, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  brandLink.addEventListener('pointerenter', () => gsap.fromTo('.brand-flower svg', { rotation: 0 }, { rotation: 360, duration: 1.1, ease: 'back.out(1.4)' }));
+
   /* ---------------------------------------------------------------
      B. PORTADA: las 4 bebidas destacadas
      --------------------------------------------------------------- */

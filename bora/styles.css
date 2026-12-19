@@ -74,6 +74,10 @@ button { font: inherit; color: inherit; }
 .nav.is-light { background: rgba(236, 222, 198, .88); color: var(--ink); backdrop-filter: blur(14px); padding-block: 12px; }
 .nav.is-light .btn:hover { color: var(--cream); }
 .brand { font-family: var(--logo); font-size: 24px; font-weight: 700; letter-spacing: .01em; text-transform: uppercase; text-decoration: none; }
+/* Hibisco pequeño en la esquina de arriba a la derecha de la A del logo */
+.nav .brand { position: relative; display: inline-block; }
+.brand-flower { position: absolute; top: -.46em; right: -.62em; width: .95em; pointer-events: none; }
+.brand-flower svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
 .nav nav { display: flex; gap: 28px; margin-left: auto; }
 .nav nav a { text-decoration: none; font-size: 16px; position: relative; }
 .nav nav a::after {
