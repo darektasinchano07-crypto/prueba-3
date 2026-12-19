@@ -4,217 +4,310 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kairo Studios · Diseño de páginas web</title>
-  <meta name="claude:search" content="Página de una sola sección para un estudio de diseño web que vende páginas a negocios. El visitante hace scroll y ve una web armarse pieza a pieza, tarjetas de servicios que se apilan, un portafolio horizontal y testimonios que se encienden palabra a palabra. Estilo colorido y atrevido con bloques de color planos. Landing page de agencia web.">
-  <meta name="description" content="Kairo Studios diseña y crea páginas web a medida para negocios: landing pages, webs corporativas, tiendas online y rediseños.">
-  <meta name="theme-color" content="#F4EFE6">
-  <link rel="stylesheet" href="font.css">
+  <meta name="claude:search" content="Web de una sola página para Kairo Studios, un estudio que diseña páginas web a medida. Estilo de lujo suave, con marfil, arena y tonos de atardecer, y una serif elegante como las agencias inmobiliarias de alto nivel. Al hacer scroll un arco se abre hasta llenar la pantalla mientras se pone el sol, los servicios cambian en una vista fija y los proyectos pasan en una galería horizontal.">
+  <meta name="description" content="Kairo Studios diseña y desarrolla páginas web a medida: landing pages, webs corporativas, tiendas online y rediseños.">
+  <meta name="theme-color" content="#F5F1EA">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Si algo falla al cargar, la pantalla de carga nunca se queda puesta
+    setTimeout(function () { document.documentElement.classList.add("loaded"); }, 5000);
+  </script>
 </head>
-<body data-theme="paper">
+<body>
 
 <a class="skip" href="#main">Saltar al contenido</a>
 
+<div class="loader" aria-hidden="true">
+  <div class="loader-mark">
+    <span class="loader-name">Kairo Studios</span>
+    <span class="loader-count"><b data-count>0</b></span>
+  </div>
+  <div class="loader-line"><i></i></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
 <header class="nav">
-  <a class="brand" href="#inicio" rel="home">Kairo<span>Studios</span></a>
+  <a class="brand" href="#inicio" rel="home">Kairo <span>Studios</span></a>
   <nav aria-label="Principal">
     <a href="#servicios">Servicios</a>
-    <a href="#portafolio">Portafolio</a>
+    <a href="#proyectos">Proyectos</a>
     <a href="#opiniones">Opiniones</a>
-    <a class="nav-cta" href="#contacto">Hablemos</a>
   </nav>
+  <a class="nav-cta" href="#contacto">Hablemos</a>
 </header>
 
 <main id="main">
 
-  <!-- 1 · Apertura: la web se arma sola mientras haces scroll -->
-  <section class="hero" id="inicio" data-theme="paper" data-scrub>
-    <div class="hero-pin">
-      <div class="hero-copy">
-        <h1 class="ts-title">Webs que hacen que <em>te elijan.</em></h1>
-        <p>En Kairo Studios diseño y creo páginas web a medida para negocios que quieren verse bien y conseguir clientes por internet.</p>
-        <div class="actions">
-          <a class="btn btn-wa" data-wa href="#contacto">Escríbeme por WhatsApp</a>
-          <a class="btn btn-ghost" href="#portafolio">Ver trabajos</a>
+  <!-- 1 · Apertura: el arco se abre y el sol se pone -->
+  <section class="hero" id="inicio">
+    <div class="hero-stage">
+      <div class="scene" aria-hidden="true">
+        <div class="scene-inner">
+          <div class="sky"></div>
+          <div class="sky sky-dusk"></div>
+          <div class="sun"></div>
+          <div class="sea">
+            <div class="sea-glow"></div>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="haze"></div>
         </div>
       </div>
 
-      <figure class="build" aria-label="Animación: una página web se arma pieza a pieza">
-        <div class="browser">
-          <div class="piece bar" style="--dx:-6;--dy:-10;--r:-5;--d:0"><i></i><i></i><i></i><span>tunegocio.com</span></div>
-          <div class="canvas">
-            <div class="piece p-nav" style="--dx:8;--dy:-6;--r:4;--d:0.06"><b></b><span></span><span></span><span></span></div>
-            <div class="piece p-title" style="--dx:-12;--dy:2;--r:-6;--d:0.12"><span></span><span></span></div>
-            <div class="piece p-text" style="--dx:-8;--dy:8;--r:4;--d:0.2"><span></span><span></span><span></span></div>
-            <div class="piece p-btn" style="--dx:-4;--dy:12;--r:-14;--d:0.28">Reservar</div>
-            <div class="piece p-img" style="--dx:10;--dy:4;--r:7;--d:0.16"><span class="sun"></span><span class="hill"></span></div>
-            <div class="piece p-card c1" style="--dx:-8;--dy:10;--r:10;--d:0.34"></div>
-            <div class="piece p-card c2" style="--dx:2;--dy:13;--r:-8;--d:0.4"></div>
-            <div class="piece p-card c3" style="--dx:10;--dy:10;--r:12;--d:0.46"></div>
+      <div class="hero-copy">
+        <h1 class="hero-title" data-lines>Webs que elevan tu marca</h1>
+        <p class="hero-sub" data-fade>Diseño y desarrollo de páginas web a medida para marcas que cuidan cada detalle.</p>
+        <div class="hero-actions" data-fade>
+          <a class="btn btn-dark" data-wa data-magnetic href="#contacto">Hablemos por WhatsApp</a>
+          <a class="btn btn-line" data-magnetic href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+
+      <div class="hero-after">
+        <p data-lines>Cada proyecto empieza con una idea clara y termina con una web a su altura.</p>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span>Desliza</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- 2 · El estudio -->
+  <section class="intro" id="estudio">
+    <p class="label">El estudio</p>
+    <p class="intro-text" data-words>En Kairo Studios creamos webs a medida para marcas que quieren verse impecables. Diseño elegante, carga rápida y una experiencia pensada para que cada visita se convierta en cliente.</p>
+    <a class="link-arrow" href="#servicios" data-magnetic>Descubre lo que hacemos</a>
+  </section>
+
+  <!-- 3 · Cinta -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" data-marquee>
+      <span>Landing pages</span><b></b><span>Webs corporativas</span><b></b><span>Tiendas online</span><b></b><span>Rediseños</span><b></b>
+      <span>Landing pages</span><b></b><span>Webs corporativas</span><b></b><span>Tiendas online</span><b></b><span>Rediseños</span><b></b>
+    </div>
+  </div>
+
+  <!-- 4 · Servicios: vista fija que cambia al hacer scroll -->
+  <section class="services" id="servicios">
+    <div class="services-pin">
+      <div class="services-head">
+        <p class="label">Servicios</p>
+        <h2 data-lines>Una web para cada ambición</h2>
+      </div>
+
+      <ol class="svc-list">
+        <li class="svc">
+          <div class="svc-text">
+            <h3>Landing page</h3>
+            <p>Una sola página, diseñada para una meta: presentar un lanzamiento, llenar tu agenda o captar contactos de calidad.</p>
           </div>
-        </div>
-        <figcaption class="status" aria-hidden="true"><span class="dot"></span><span data-status>Montando tu web</span> <b data-pct>0%</b></figcaption>
-      </figure>
+          <div class="svc-art art-landing" aria-hidden="true">
+            <div class="art-bg"></div>
+            <div class="art-ui">
+              <span class="ui-line w60"></span><span class="ui-title">Una nueva forma de vivir el mar</span>
+              <span class="ui-pill">Reservar visita</span>
+            </div>
+          </div>
+        </li>
+        <li class="svc">
+          <div class="svc-text">
+            <h3>Web corporativa</h3>
+            <p>La casa digital de tu empresa: quiénes sois, qué ofrecéis y por qué elegiros, con la imagen que tu marca merece.</p>
+          </div>
+          <div class="svc-art art-corp" aria-hidden="true">
+            <div class="art-bg"></div>
+            <div class="art-ui">
+              <div class="ui-nav"><b></b><span></span><span></span><span></span></div>
+              <span class="ui-title">Arquitectura con alma</span>
+              <div class="ui-grid"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </li>
+        <li class="svc">
+          <div class="svc-text">
+            <h3>Tienda online</h3>
+            <p>Catálogo, carrito y pagos con una experiencia de compra tan cuidada como tus productos.</p>
+          </div>
+          <div class="svc-art art-shop" aria-hidden="true">
+            <div class="art-bg"></div>
+            <div class="art-ui">
+              <div class="ui-product"></div>
+              <span class="ui-title">Colección Riviera</span>
+              <span class="ui-pill">Añadir a la bolsa</span>
+            </div>
+          </div>
+        </li>
+        <li class="svc">
+          <div class="svc-text">
+            <h3>Rediseño</h3>
+            <p>Renovamos tu web actual para que esté a la altura de tu negocio de hoy: más clara, más rápida y perfecta en el móvil.</p>
+          </div>
+          <div class="svc-art art-redo" aria-hidden="true">
+            <div class="art-bg"></div>
+            <div class="art-ui">
+              <div class="ui-before"><i></i><i></i><i></i></div>
+              <div class="ui-after"><span class="ui-title">Después</span><span class="ui-pill">Ver más</span></div>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="svc-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
-  <!-- 2 · Cinta de lo que hago, se mueve con el scroll -->
-  <section class="ribbon" data-theme="paper" aria-label="Tipos de web">
-    <div class="ribbon-track" data-ribbon>
-      <span>Landing pages</span><span>Webs corporativas</span><span>Tiendas online</span><span>Rediseños</span><span>Landing pages</span><span>Webs corporativas</span><span>Tiendas online</span><span>Rediseños</span>
-    </div>
-    <div class="ribbon-track alt" data-ribbon data-dir="-1" aria-hidden="true">
-      <span>Rápidas</span><span>Pensadas para el móvil</span><span>Fáciles de usar</span><span>A tu medida</span><span>Rápidas</span><span>Pensadas para el móvil</span><span>Fáciles de usar</span><span>A tu medida</span>
-    </div>
-  </section>
-
-  <!-- 3 · Servicios: tarjetas que se apilan -->
-  <section class="services" id="servicios" data-theme="cobalt">
-    <div class="services-head">
-      <h2 class="ts-title reveal">¿Qué web necesitas?</h2>
-      <p class="reveal">Cada negocio pide algo distinto. Estas son las cuatro formas en que puedo ayudarte. Si no sabes cuál elegir, lo vemos juntos.</p>
-    </div>
-
-    <ol class="stack">
-      <li class="card" style="--i:0">
-        <div class="card-body">
-          <h3>Landing page</h3>
-          <p>Una sola página enfocada en una cosa: vender un producto, llenar tu agenda o captar contactos.</p>
-          <p class="fit"><b>Ideal para</b> lanzamientos, campañas y servicios concretos.</p>
-        </div>
-        <div class="card-art art-landing" aria-hidden="true"><span></span><span></span><span></span></div>
-      </li>
-      <li class="card" style="--i:1">
-        <div class="card-body">
-          <h3>Web corporativa</h3>
-          <p>Varias secciones para presentar tu empresa, tus servicios y tu equipo, con un formulario para que te contacten.</p>
-          <p class="fit"><b>Ideal para</b> negocios que quieren transmitir confianza.</p>
-        </div>
-        <div class="card-art art-corp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      </li>
-      <li class="card" style="--i:2">
-        <div class="card-body">
-          <h3>Tienda online</h3>
-          <p>Catálogo, carrito y pagos para que vendas por internet a cualquier hora.</p>
-          <p class="fit"><b>Ideal para</b> marcas con productos físicos o digitales.</p>
-        </div>
-        <div class="card-art art-shop" aria-hidden="true"><span></span><span></span><span></span></div>
-      </li>
-      <li class="card" style="--i:3">
-        <div class="card-body">
-          <h3>Rediseño</h3>
-          <p>Tomo tu web actual y la renuevo para que se vea moderna, cargue rápido y funcione bien en el móvil.</p>
-          <p class="fit"><b>Ideal para</b> webs que ya no representan tu negocio.</p>
-        </div>
-        <div class="card-art art-redo" aria-hidden="true"><span></span><span></span></div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- 4 · Portafolio: galería horizontal guiada por el scroll -->
-  <section class="work" id="portafolio" data-theme="ink" data-scrub>
+  <!-- 5 · Proyectos: galería horizontal -->
+  <section class="work" id="proyectos">
     <div class="work-pin">
       <div class="work-head">
-        <h2 class="ts-title">Trabajos</h2>
-        <p>Conceptos de muestra para distintos tipos de negocio.</p>
-        <div class="work-progress" aria-hidden="true"><span></span></div>
+        <p class="label">Proyectos</p>
+        <h2 data-lines>Proyectos seleccionados</h2>
+        <p class="work-note">Conceptos de muestra para distintos sectores.</p>
       </div>
-      <ul class="work-track" data-track>
-        <li class="project">
-          <div class="mock m-brote" aria-hidden="true">
-            <div class="m-bar"><i></i><i></i><i></i></div>
-            <div class="m-page">
-              <div class="m-nav"><b>Brote</b><span>Panes</span><span>Pedidos</span></div>
-              <p class="m-h">Pan de masa madre, horneado cada mañana.</p>
-              <span class="m-btn">Hacer pedido</span>
-              <div class="m-loaves"><i></i><i></i><i></i></div>
+
+      <ul class="work-track">
+        <li class="project" data-cursor="Ver">
+          <div class="mock m-maison" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span>maisonbrickell.com</span></div>
+            <div class="mock-page">
+              <div class="mock-nav"><b>Maison Brickell</b><span>Residencias</span><span>Visitas</span></div>
+              <div class="mock-hero">
+                <p class="mock-h">Residencias frente al mar</p>
+                <span class="mock-btn">Agendar visita</span>
+              </div>
+              <div class="mock-arch"><i></i></div>
             </div>
           </div>
-          <h3>Brote · Panadería</h3>
-          <p>Landing page con pedidos por WhatsApp · Concepto de muestra</p>
+          <div class="project-info">
+            <h3>Maison Brickell</h3>
+            <p>Inmobiliaria de lujo · Web corporativa · Concepto de muestra</p>
+          </div>
         </li>
-        <li class="project">
-          <div class="mock m-lumen" aria-hidden="true">
-            <div class="m-bar"><i></i><i></i><i></i></div>
-            <div class="m-page">
-              <div class="m-nav"><b>Lumen</b><span>Clases</span><span>Horarios</span></div>
-              <p class="m-h">Respira. Muévete. Vuelve a ti.</p>
-              <span class="m-btn">Reserva tu clase</span>
-              <div class="m-circle"></div>
+        <li class="project" data-cursor="Ver">
+          <div class="mock m-aurelia" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span>aureliacharters.com</span></div>
+            <div class="mock-page">
+              <div class="mock-nav"><b>Aurelia</b><span>Flota</span><span>Reservas</span></div>
+              <div class="mock-hero">
+                <p class="mock-h">El océano, a tu ritmo</p>
+                <span class="mock-btn">Reservar salida</span>
+              </div>
+              <div class="mock-horizon"><i></i><i></i></div>
             </div>
           </div>
-          <h3>Lumen · Estudio de yoga</h3>
-          <p>Web con horarios y reservas · Concepto de muestra</p>
+          <div class="project-info">
+            <h3>Aurelia Charters</h3>
+            <p>Alquiler de yates · Landing page · Concepto de muestra</p>
+          </div>
         </li>
-        <li class="project">
-          <div class="mock m-ruedas" aria-hidden="true">
-            <div class="m-bar"><i></i><i></i><i></i></div>
-            <div class="m-page">
-              <div class="m-nav"><b>Ruedas</b><span>Servicios</span><span>Cita</span></div>
-              <p class="m-h">Tu coche, en buenas manos.</p>
-              <span class="m-btn">Pedir cita</span>
-              <div class="m-stripes"><i></i><i></i><i></i><i></i></div>
+        <li class="project" data-cursor="Ver">
+          <div class="mock m-sole" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span>solespa.com</span></div>
+            <div class="mock-page">
+              <div class="mock-nav"><b>Solé</b><span>Rituales</span><span>Reservar</span></div>
+              <div class="mock-hero">
+                <p class="mock-h">Calma en cada detalle</p>
+                <span class="mock-btn">Elegir ritual</span>
+              </div>
+              <div class="mock-orbs"><i></i><i></i><i></i></div>
             </div>
           </div>
-          <h3>Ruedas · Taller mecánico</h3>
-          <p>Web corporativa con citas online · Concepto de muestra</p>
+          <div class="project-info">
+            <h3>Solé Spa</h3>
+            <p>Spa y bienestar · Web con reservas · Concepto de muestra</p>
+          </div>
         </li>
-        <li class="project">
-          <div class="mock m-norte" aria-hidden="true">
-            <div class="m-bar"><i></i><i></i><i></i></div>
-            <div class="m-page">
-              <div class="m-nav"><b>Norte</b><span>Tienda</span><span>Carrito (2)</span></div>
-              <p class="m-h">Café de especialidad a tu puerta.</p>
-              <span class="m-btn">Comprar</span>
-              <div class="m-bags"><i></i><i></i><i></i></div>
+        <li class="project" data-cursor="Ver">
+          <div class="mock m-vela" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span>casavela.com</span></div>
+            <div class="mock-page">
+              <div class="mock-nav"><b>Casa Vela</b><span>Carta</span><span>Tienda</span></div>
+              <div class="mock-hero">
+                <p class="mock-h">Cocina de mar al atardecer</p>
+                <span class="mock-btn">Reservar mesa</span>
+              </div>
+              <div class="mock-plates"><i></i><i></i></div>
             </div>
           </div>
-          <h3>Norte · Tostadores de café</h3>
-          <p>Tienda online · Concepto de muestra</p>
+          <div class="project-info">
+            <h3>Casa Vela</h3>
+            <p>Restaurante · Web y tienda online · Concepto de muestra</p>
+          </div>
         </li>
       </ul>
+
+      <div class="work-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
-  <!-- 5 · Testimonios: cada frase se enciende al leerla -->
-  <!-- Reemplaza estos testimonios de ejemplo por opiniones reales de tus clientes. -->
-  <section class="quotes" id="opiniones" data-theme="sun">
-    <h2 class="ts-title reveal">Lo que dicen los clientes</h2>
-
-    <figure class="quote" data-scrub data-words>
-      <blockquote><p>Entendió mi negocio desde la primera llamada. La web quedó tal como la imaginaba, y mucho más bonita.</p></blockquote>
-      <figcaption><b>Nombre del cliente</b> · Tipo de negocio, ciudad <span class="tag">Testimonio de ejemplo</span></figcaption>
-    </figure>
-
-    <figure class="quote" data-scrub data-words>
-      <blockquote><p>Ahora mis clientes me escriben directamente desde la página. Ya no tengo que explicar todo por teléfono.</p></blockquote>
-      <figcaption><b>Nombre del cliente</b> · Tipo de negocio, ciudad <span class="tag">Testimonio de ejemplo</span></figcaption>
-    </figure>
-
-    <figure class="quote" data-scrub data-words>
-      <blockquote><p>Todo fue claro: qué necesitaba darle, cuándo estaría lista y cómo actualizarla yo mismo.</p></blockquote>
-      <figcaption><b>Nombre del cliente</b> · Tipo de negocio, ciudad <span class="tag">Testimonio de ejemplo</span></figcaption>
-    </figure>
+  <!-- 6 · Testimonios (ejemplo: reemplazar por opiniones reales) -->
+  <section class="quotes" id="opiniones">
+    <div class="quotes-pin">
+      <p class="label">Opiniones</p>
+      <div class="quote-stack">
+        <figure class="quote">
+          <blockquote><p>Entendieron nuestra marca desde la primera reunión. La web transmite exactamente lo que somos.</p></blockquote>
+          <figcaption>Nombre del cliente · Sector, ciudad</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>Ahora los clientes llegan a nosotros con la decisión casi tomada. La web hace la mitad del trabajo.</p></blockquote>
+          <figcaption>Nombre del cliente · Sector, ciudad</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>Un proceso claro de principio a fin, y un resultado que supera lo que habíamos imaginado.</p></blockquote>
+          <figcaption>Nombre del cliente · Sector, ciudad</figcaption>
+        </figure>
+      </div>
+      <div class="quote-foot">
+        <div class="quote-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="sample">Testimonios de ejemplo</p>
+      </div>
+    </div>
   </section>
 
-  <!-- 6 · Contacto -->
-  <section class="contact" id="contacto" data-theme="tomato">
-    <h2 class="ts-title reveal">¿Hablamos de tu web?</h2>
-    <p class="reveal">Cuéntame qué negocio tienes y qué te gustaría conseguir. Te respondo con una propuesta.</p>
-    <div class="contact-actions reveal">
-      <a class="btn btn-big btn-wa" data-wa href="#contacto">Escribir por WhatsApp</a>
-      <a class="btn btn-big btn-mail" data-mail href="#contacto">Enviar un email</a>
+  <!-- 7 · Contacto -->
+  <section class="contact" id="contacto">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <p class="label">Contacto</p>
+    <h2 data-lines>Hablemos de tu próxima web</h2>
+    <p class="contact-sub" data-fade>Cuéntanos qué necesitas y te enviamos una propuesta pensada para tu marca.</p>
+    <div class="contact-actions" data-fade>
+      <a class="orb" data-wa data-magnetic data-cursor="Escribir" href="#contacto">
+        <span>Escribir por<br>WhatsApp</span>
+      </a>
+      <div class="contact-mail">
+        <p>O escríbenos a</p>
+        <a data-mail data-mail-text href="#contacto">hola@kairostudios.com</a>
+      </div>
     </div>
-    <p class="contact-line reveal">o escribe a <a data-mail data-mail-text href="#contacto">hola@kairostudios.com</a></p>
   </section>
 
 </main>
 
-<footer class="foot" data-theme="tomato">
-  <span class="brand">Kairo<span>Studios</span></span>
-  <span>© <span data-year>2026</span> Kairo Studios</span>
-  <a href="#inicio">Volver arriba</a>
+<footer class="foot">
+  <div class="foot-top">
+    <p>Diseño y desarrollo de páginas web a medida.</p>
+    <nav aria-label="Pie de página">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#inicio">Volver arriba</a>
+    </nav>
+  </div>
+  <p class="wordmark" aria-label="Kairo">Kairo</p>
+  <div class="foot-bottom">
+    <span>© <span data-year>2026</span> Kairo Studios</span>
+    <span>Hecho con cuidado, píxel a píxel</span>
+  </div>
 </footer>
 
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
 </body>
 </html>
