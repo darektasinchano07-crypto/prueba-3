@@ -13,7 +13,7 @@ window.FEATURED = [
     name: 'Iced Matcha',
     desc: 'Matcha batido a mano sobre leche fría y hielo. Suave, verde y apenas dulce.',
     ingredients: ['Matcha ceremonial', 'Leche entera o de avena', 'Hielo', 'Sirope de vainilla'],
-    price: 5.75, oz: 16,
+    sizes: [[12, 4.95], [16, 5.75], [20, 6.50]], // tamaño S, M y L: onzas y precio
     theme: { bg: '#0d1710', glow: '#2f4a23', accent: '#a9cf6e' },
     cup: { kind: 'iced', stops: [['0', '#7fae45'], ['.42', '#9cc764'], ['.6', '#d9e6bf'], ['1', '#eef2e2']], ice: true, straw: '#a9cf6e' },
     particles: ['ice', 'leaf', 'ice', 'leaf', 'ice', 'powder', 'leaf']
@@ -23,7 +23,7 @@ window.FEATURED = [
     name: 'Iced Coffee',
     desc: 'Doble espresso de Colombia sobre leche fría. Se mezcla solo mientras lo miras.',
     ingredients: ['Doble espresso de Huila', 'Leche fría', 'Hielo', 'Azúcar de caña, opcional'],
-    price: 5.25, oz: 16,
+    sizes: [[12, 4.50], [16, 5.25], [20, 5.95]],
     theme: { bg: '#150e09', glow: '#4a2c18', accent: '#d9a46c' },
     cup: { kind: 'iced', stops: [['0', '#3d2213'], ['.3', '#6f4226'], ['.58', '#c49a70'], ['1', '#f0e4d2']], ice: true, marble: true, straw: '#1d1410' },
     particles: ['bean', 'ice', 'bean', 'bean', 'ice', 'bean', 'ice']

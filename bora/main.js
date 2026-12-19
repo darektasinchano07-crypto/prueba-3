@@ -148,7 +148,7 @@
   const glide = $('.size-glide', sizesEl);
   const priceEl = $('#price');
   const ozEl = $('#oz');
-  const priceNow = { v: FEATURED[0].price };
+  const priceNow = { v: FEATURED[0].sizes ? FEATURED[0].sizes[1][1] : FEATURED[0].price };
   const SCALE = [.8, .9, 1]; // el vaso crece con el tamaño
 
   function setBuy(d, animate) {
