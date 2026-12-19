@@ -109,6 +109,7 @@
 
     swap = gsap.timeline({ defaults: { ease: 'power3.out' } });
     setTheme(d, 1.1);
+    ruffleFlowers();
 
     // 1. Sale lo anterior
     if (oldCup) {
@@ -230,6 +231,47 @@
     });
   }
 
+  // Hibiscos alrededor del vaso: unos detrás, otros delante para dar profundidad.
+  // x, y y w en % del espacio de la bebida; depth = cuánto siguen al ratón.
+  const FLOWERS = [
+    { where: 'back', kind: 'leaf', x: 62, y: 70, w: 34, r: -20, depth: .25 },
+    { where: 'back', kind: 'leaf', x: -6, y: 18, w: 26, r: 150, depth: .3, sm: true },
+    { where: 'back', tone: 'orange', x: 58, y: 60, w: 50, r: 18, depth: .45 },
+    { where: 'back', tone: 'red', x: -4, y: 6, w: 30, r: -30, depth: .6, sm: true },
+    { where: 'front', kind: 'leaf', x: -14, y: 84, w: 36, r: 12, depth: .8 },
+    { where: 'front', tone: 'red', x: -20, y: 64, w: 56, r: -12, depth: 1 },
+    { where: 'front', tone: 'orange', x: 74, y: 86, w: 26, r: 40, depth: 1.2, sm: true }
+  ];
+  const flowerEls = FLOWERS.map((f, i) => {
+    const el = document.createElement('div');
+    el.className = 'flower' + (f.kind === 'leaf' ? ' leaf' : '') + (f.sm ? ' f-hide-sm' : '');
+    Object.assign(el.style, { left: f.x + '%', top: f.y + '%', width: f.w + '%' });
+    el.innerHTML = `<div class="f-sway">${f.kind === 'leaf' ? hibiscusLeafSVG() : hibiscusSVG(f.tone, { turn: i * 23 })}</div>`;
+    $(f.where === 'back' ? '#flowers-back' : '#flowers-front').appendChild(el);
+    gsap.set(el, { xPercent: -10, yPercent: -50, rotation: f.r });
+    return el;
+  });
+  const flowerPar = [];
+  if (!reduced) {
+    flowerEls.forEach((el, i) => {
+      const f = FLOWERS[i];
+      // Se mecen con la brisa, cada una a su ritmo
+      gsap.to(el.firstElementChild, { rotation: gsap.utils.random(4, 8) * (i % 2 ? 1 : -1), y: gsap.utils.random(-8, 8), duration: gsap.utils.random(3, 4.6), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * .3, transformOrigin: '20% 60%' });
+      flowerPar.push({ x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }), depth: f.depth });
+    });
+    gsap.set(flowerEls, { scale: 0, opacity: 0 });
+  }
+  // Florecen al abrirse la portada: giran y se abren desde el centro
+  function bloomFlowers() {
+    gsap.to(flowerEls, { scale: 1, opacity: 1, duration: 1.3, ease: 'elastic.out(1, .6)', stagger: { each: .08, from: 'random' }, delay: .25 });
+    gsap.from(flowerEls.map(e => e.querySelector('.petals')).filter(Boolean), { rotation: -60, transformOrigin: '50% 50%', duration: 1.4, ease: 'power3.out', delay: .25, stagger: .08 });
+  }
+  // Al cambiar de bebida, los pétalos se sacuden un poco, como si el vaso los rozara
+  function ruffleFlowers() {
+    if (reduced) return;
+    flowerEls.forEach((el, i) => gsap.fromTo(el.firstElementChild, { scale: 1 }, { keyframes: [{ scale: .9, duration: .16 }, { scale: 1.06, duration: .22 }, { scale: 1, duration: .5, ease: 'elastic.out(1, .5)' }], delay: i * .03, overwrite: 'auto' }));
+  }
+
   // El vaso flota suavemente
   if (!reduced) gsap.to(cupFloat, { y: -14, rotation: 1.2, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
@@ -244,6 +286,7 @@
       cupX(mx * 30);
       cupR(mx * 14);
       parallax.forEach(p => { p.x(mx * 90 * p.depth); p.y(my * 70 * p.depth); });
+      flowerPar.forEach(p => { p.x(mx * 50 * p.depth); p.y(my * 36 * p.depth); });
     });
   }
 
@@ -262,6 +305,7 @@
     const d = FEATURED[current];
     swap = gsap.timeline();
     makeParticles(d, true);
+    bloomFlowers();
     enterCup(cupFloat.querySelector('svg'), true);
     enterText(true);
     gsap.from('.hero-kicker, .ing-title, .buy, .hero-copy .btn', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .3 });

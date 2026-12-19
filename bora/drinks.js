@@ -46,7 +46,7 @@ window.FEATURED = [
     sizes: [[12, 6.25], [16, 7.25], [20, 8.25]],
     theme: { bg: '#1a1007', glow: '#5a3410', accent: '#f4b63c' },
     cup: { kind: 'shake', stops: [['0', '#f7c74c'], ['.55', '#f3a83a'], ['1', '#e9852b']], cream: '#fbf3df', seeds: true, straw: '#3a2414' },
-    particles: ['passion', 'seed', 'passion', 'seed', 'seed', 'passion', 'seed']
+    particles: ['passion', 'hibiscus', 'seed', 'passion', 'hibiscus', 'seed', 'passion']
   }
 ];
 
@@ -169,7 +169,62 @@ window.particleSVG = function (type) {
     case 'crumb': return '<svg viewBox="0 0 60 60"><path d="M14 30 L30 12 L48 26 L40 48 L18 46Z" fill="#8fae3e"/></svg>';
     case 'passion': return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5b2a4a"/><circle cx="30" cy="30" r="20" fill="#f7c74c"/>' +
       [[24, 24], [34, 22], [38, 32], [28, 36], [20, 32], [30, 29]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.2" fill="#1d1208"/>`).join('') + '</svg>';
+    case 'hibiscus': return hibiscusSVG(Math.random() < .5 ? 'red' : 'orange', { drops: false });
     case 'seed': return '<svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="10" ry="14" fill="#f3a83a" opacity=".8"/><ellipse cx="30" cy="31" rx="5" ry="7" fill="#1d1208"/></svg>';
   }
   return '';
+};
+
+/* ---------- 5. Hibisco dibujado (rojo o naranja) ---------- */
+// Cada flor son 5 pétalos ondulados girados 72°, con degradado desde el centro,
+// nervios, el pistilo largo con polen y unas gotas de agua.
+let hibiscusId = 0;
+const HIBISCUS = {
+  red: { core: '#7d0617', mid: '#e3202d', edge: '#ff5d4f', vein: '#ffb3a6' },
+  orange: { core: '#c41f45', mid: '#f7843a', edge: '#ffb56e', vein: '#ffe0b8' }
+};
+window.hibiscusSVG = function (tone = 'red', opts = {}) {
+  const c = HIBISCUS[tone] || HIBISCUS.red;
+  const id = 'hib' + (++hibiscusId);
+  const turn = opts.turn ?? 0, drops = opts.drops ?? true;
+  // Un pétalo apuntando hacia arriba, con el borde de arriba ondulado
+  const petal = 'M100 100 C76 86 44 56 48 30 C51 12 66 6 78 12 C84 4 96 2 104 9 C114 2 130 4 138 16 C150 34 140 70 100 100 Z';
+  const scales = [1, .96, 1.03, .98, 1.01];
+  const petals = scales.map((k, i) => {
+    const a = turn + i * 72;
+    const veins = [-18, -8, 2, 12, 22].map(v =>
+      `<path d="M100 100 Q${100 + v * .6} 64 ${100 + v * 1.5} ${26 + Math.abs(v) * .6}" fill="none" stroke="${c.vein}" stroke-opacity=".28" stroke-width="1.1"/>`).join('');
+    return `<g transform="rotate(${a} 100 100) translate(100 100) scale(${k}) translate(-100 -100)">
+      <path d="${petal}" fill="url(#${id}g)" stroke="${c.core}" stroke-opacity=".25" stroke-width="1"/>
+      ${veins}
+      <path d="M62 24 C72 16 82 18 88 12" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" stroke-linecap="round"/>
+    </g>`;
+  }).join('');
+  // Pistilo: sale del centro hacia arriba a la derecha
+  const pollen = [[146, 46], [151, 52], [141, 40], [154, 44], [147, 36], [137, 47], [156, 38], [143, 55], [151, 30]]
+    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#ffd23f" stroke="#e59a12" stroke-width=".8"/>`).join('');
+  const tips = [[158, 26], [163, 30], [161, 22], [166, 25], [157, 20]]
+    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${c.core}"/>`).join('');
+  const water = drops ? [[70, 70, 3.2], [128, 128, 2.6], [64, 136, 2.2], [132, 74, 2]]
+    .map(([x, y, r]) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".35"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .35}" fill="#fff" fill-opacity=".9"/></g>`).join('') : '';
+  return `<svg class="hibiscus" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="${id}g" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${c.core}"/><stop offset=".26" stop-color="${c.core}"/>
+      <stop offset=".46" stop-color="${c.mid}"/><stop offset="1" stop-color="${c.edge}"/>
+    </radialGradient></defs>
+    <g class="petals">${petals}</g>
+    <circle cx="100" cy="100" r="14" fill="${c.core}" opacity=".85"/>
+    <g class="stamen"><path d="M100 100 C118 82 132 62 150 40" fill="none" stroke="${tone === 'red' ? '#d51c2c' : '#e84a4a'}" stroke-width="4.5" stroke-linecap="round"/>
+      ${pollen}<path d="M150 40 L160 25" stroke="${c.core}" stroke-width="2.5" stroke-linecap="round"/>${tips}</g>
+    ${water}
+  </svg>`;
+};
+// Una hoja brillante de hibisco
+window.hibiscusLeafSVG = function () {
+  return `<svg class="hib-leaf" viewBox="0 0 120 60" aria-hidden="true">
+    <path d="M4 30 C28 4 80 2 116 30 C80 58 28 56 4 30 Z" fill="#1f5a2c"/>
+    <path d="M4 30 C28 8 76 6 110 28 C76 20 34 22 4 30 Z" fill="#2f7a3c" opacity=".8"/>
+    <path d="M6 30 L112 30" stroke="#8fc27a" stroke-opacity=".6" stroke-width="1.4"/>
+    ${[24, 44, 64, 84].map(x => `<path d="M${x} 30 L${x + 12} 16 M${x} 30 L${x + 12} 44" stroke="#8fc27a" stroke-opacity=".35" stroke-width="1"/>`).join('')}
+  </svg>`;
 };
