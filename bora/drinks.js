@@ -5,13 +5,15 @@
    Para usar fotos reales más adelante, cambia cupSVG() por un <img>.
    =================================================================== */
 
-/* ---------- 1. Las 4 bebidas destacadas de la portada ---------- */
+/* ---------- 1. Las 4 bebidas destacadas de la portada (precios de ejemplo) ----------
+   Los batidos tienen tamaños S, M y L en sizes; las demás, un solo tamaño. */
 window.FEATURED = [
   {
     id: 'matcha',
     name: 'Iced Matcha',
     desc: 'Matcha batido a mano sobre leche fría y hielo. Suave, verde y apenas dulce.',
     ingredients: ['Matcha ceremonial', 'Leche entera o de avena', 'Hielo', 'Sirope de vainilla'],
+    price: 5.75, oz: 16,
     theme: { bg: '#0d1710', glow: '#2f4a23', accent: '#a9cf6e' },
     cup: { kind: 'iced', stops: [['0', '#7fae45'], ['.42', '#9cc764'], ['.6', '#d9e6bf'], ['1', '#eef2e2']], ice: true, straw: '#a9cf6e' },
     particles: ['ice', 'leaf', 'ice', 'leaf', 'ice', 'powder', 'leaf']
@@ -21,6 +23,7 @@ window.FEATURED = [
     name: 'Iced Coffee',
     desc: 'Doble espresso de Colombia sobre leche fría. Se mezcla solo mientras lo miras.',
     ingredients: ['Doble espresso de Huila', 'Leche fría', 'Hielo', 'Azúcar de caña, opcional'],
+    price: 5.25, oz: 16,
     theme: { bg: '#150e09', glow: '#4a2c18', accent: '#d9a46c' },
     cup: { kind: 'iced', stops: [['0', '#3d2213'], ['.3', '#6f4226'], ['.58', '#c49a70'], ['1', '#f0e4d2']], ice: true, marble: true, straw: '#1d1410' },
     particles: ['bean', 'ice', 'bean', 'bean', 'ice', 'bean', 'ice']
@@ -30,6 +33,7 @@ window.FEATURED = [
     name: 'Shake de Pistacho',
     desc: 'Crema de pistacho, helado de vainilla y leche, batidos hasta quedar espesos.',
     ingredients: ['Crema de pistacho', 'Helado de vainilla', 'Leche', 'Nata montada', 'Pistacho troceado'],
+    sizes: [[12, 6.50], [16, 7.50], [20, 8.50]], // tamaño S, M y L: onzas y precio
     theme: { bg: '#11150b', glow: '#3c4721', accent: '#c7d78c' },
     cup: { kind: 'shake', stops: [['0', '#c9d891'], ['.5', '#bccd7f'], ['1', '#a9bd69']], cream: '#f4f1e4', crumbs: '#7f9a3c', straw: '#e7d9b4' },
     particles: ['pistachio', 'pistachio', 'crumb', 'pistachio', 'crumb', 'pistachio', 'crumb']
@@ -39,6 +43,7 @@ window.FEATURED = [
     name: 'Shake de Maracuyá',
     desc: 'Pulpa de maracuyá con yogur y hielo. Ácido, frío y con sus semillas.',
     ingredients: ['Pulpa de maracuyá', 'Yogur natural', 'Hielo', 'Miel', 'Nata montada'],
+    sizes: [[12, 6.25], [16, 7.25], [20, 8.25]],
     theme: { bg: '#1a1007', glow: '#5a3410', accent: '#f4b63c' },
     cup: { kind: 'shake', stops: [['0', '#f7c74c'], ['.55', '#f3a83a'], ['1', '#e9852b']], cream: '#fbf3df', seeds: true, straw: '#3a2414' },
     particles: ['passion', 'seed', 'passion', 'seed', 'seed', 'passion', 'seed']

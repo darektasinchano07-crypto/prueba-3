@@ -74,8 +74,10 @@
   let swap = null;      // la animación de cambio en curso
   let split = null;     // las letras del nombre
 
-  function show(i, first = false) {
+  // mode: 'static' dibuja sin animar (antes de entrar por el arco)
+  function show(i, mode) {
     if (i === current) return;
+    const first = mode === 'first';
     current = i;
     const d = FEATURED[i];
     [...thumbsEl.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -84,10 +86,11 @@
     const word = d.name.replace('Shake de ', '');
     marquee.innerHTML = Array.from({ length: 8 }, () => `<span>${word}</span>`).join('');
 
-    if (reduced) {
+    if (reduced || mode === 'static') {
       setTheme(d, 0);
       cupFloat.innerHTML = cupSVG(d.cup);
       setText(d);
+      setBuy(d, false);
       makeParticles(d, false);
       return;
     }
@@ -112,6 +115,7 @@
     swap.add(() => {
       cupFloat.innerHTML = cupSVG(d.cup);
       setText(d);
+      setBuy(d, true);
       makeParticles(d, true);
       gsap.set(oldText, { y: 0, opacity: 1 });
       enterCup(cupFloat.querySelector('svg'), first);
@@ -131,6 +135,47 @@
     descEl.textContent = d.desc;
     ingEl.innerHTML = d.ingredients.map(t => `<li>${t}</li>`).join('');
   }
+
+  /* Tamaños S, M y L (solo batidos) y precio */
+  const sizesEl = $('#sizes');
+  const sizeBtns = $$('button', sizesEl);
+  const glide = $('.size-glide', sizesEl);
+  const priceEl = $('#price');
+  const ozEl = $('#oz');
+  const priceNow = { v: FEATURED[0].price };
+  const SCALE = [.8, .9, 1]; // el vaso crece con el tamaño
+
+  function setBuy(d, animate) {
+    const has = !!d.sizes;
+    sizesEl.classList.toggle('is-off', !has);
+    sizesEl.setAttribute('aria-hidden', !has);
+    sizeBtns.forEach(b => { b.tabIndex = has ? 0 : -1; });
+    pickSize(has ? 1 : -1, d, animate);
+  }
+
+  function pickSize(k, d, animate) {
+    const [oz, price] = k >= 0 ? d.sizes[k] : [d.oz, d.price];
+    sizeBtns.forEach((b, j) => b.setAttribute('aria-checked', j === k));
+    ozEl.textContent = oz + ' oz';
+    const dur = animate && !reduced ? 1 : 0;
+    if (k >= 0) {
+      const b = sizeBtns[k];
+      gsap.to(glide, { x: b.offsetLeft, width: b.offsetWidth, duration: dur * .5, ease: 'back.out(1.6)' });
+    }
+    // El precio cuenta hasta el nuevo valor
+    gsap.to(priceNow, { v: price, duration: dur * .6, ease: 'power2.out', onUpdate: () => { priceEl.textContent = '$' + priceNow.v.toFixed(2); } });
+    gsap.to(cupWrap, { scale: k >= 0 ? SCALE[k] : 1, transformOrigin: '50% 92%', duration: dur * .9, ease: 'back.out(1.8)' });
+  }
+
+  sizeBtns.forEach((b, k) => b.addEventListener('click', () => pickSize(k, FEATURED[current], true)));
+  sizesEl.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const now = sizeBtns.findIndex(b => b.getAttribute('aria-checked') === 'true');
+    const next = Math.max(0, Math.min(2, now + (e.key === 'ArrowRight' ? 1 : -1)));
+    sizeBtns[next].focus();
+    pickSize(next, FEATURED[current], true);
+  });
 
   // Animación de entrada del vaso: sube, se llena y caen los hielos
   function enterCup(svg, first) {
@@ -196,21 +241,76 @@
     });
   }
 
-  // Primera bebida al cargar + entrada de la barra
-  show(0, true);
-  if (!reduced) {
-    gsap.from('.nav > *', { y: -24, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .1 });
-    gsap.from('.hero-kicker, .ing-title, .hero-copy .btn', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1, delay: .5 });
-    gsap.from('.pick-title, .thumb, .pick-hint', { x: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .07, delay: .6 });
+  /* ---------------------------------------------------------------
+     B2. ENTRADA: BORA en grande y la portada se abre en forma de arco
+     --------------------------------------------------------------- */
+  const stage = $('#hero-stage');
+  const intro = $('.intro');
+  show(0, 'static');
+
+  // Lo que entra cuando se abre el arco (una sola vez)
+  let entered = false;
+  function enterHero() {
+    if (entered || reduced) return;
+    entered = true;
+    const d = FEATURED[current];
+    swap = gsap.timeline();
+    makeParticles(d, true);
+    enterCup(cupFloat.querySelector('svg'), true);
+    enterText(true);
+    gsap.from('.hero-kicker, .ing-title, .buy, .hero-copy .btn', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .3 });
+    gsap.from('.pick-title, .thumb, .pick-hint', { x: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .06, delay: .35 });
   }
 
-  // Al bajar, la portada se aleja y la carta la tapa
-  if (!reduced) {
-    gsap.to('.hero-stage', {
-      scale: .9, y: 60, opacity: .35, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+  if (reduced) {
+    intro.hidden = true;
+  } else {
+    const letters = SplitText.create('#intro-name', { type: 'chars' }).chars;
+    const phone = matchMedia('(max-width: 680px)').matches;
+    // El arco empieza pequeño, como una puerta al fondo de la pantalla.
+    // Se mide en píxeles porque la portada puede ser más alta que la pantalla.
+    const side = phone ? 18 : 37, r = phone ? '40vw' : '14vw';
+    // En ordenador el arco baja hasta el borde; en el móvil enmarca el vaso
+    const archBottom = () => {
+      if (!phone) return Math.min(stage.offsetHeight, innerHeight);
+      const d = $('#hero-drink');
+      return d.offsetTop + d.offsetHeight;
+    };
+    const archAt = top => `inset(${Math.round(top)}px ${side}% ${Math.round(stage.offsetHeight - archBottom())}px ${side}% round ${r} ${r} 0vw 0vw)`;
+    const arch = () => archAt(phone ? Math.max(innerHeight * .2, archBottom() - innerHeight * .36) : innerHeight * .46);
+    const open = 'inset(0px 0% 0px 0% round 0vw 0vw 0vw 0vw)';
+    gsap.set('.nav .brand', { opacity: 0 });
+
+    // Al cargar: las letras suben y la puerta se abre un poco
+    gsap.from(letters, { yPercent: 115, rotation: i => (i - 1.5) * 10, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .08, delay: .15 });
+    gsap.fromTo(stage, { clipPath: archAt(archBottom()) }, { clipPath: arch(), duration: 1.4, ease: 'expo.out', delay: .45 });
+    gsap.from('.intro-line, .intro-hint', { y: 20, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, delay: .8 });
+    gsap.from('.nav nav, .nav .btn', { y: -24, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .2 });
+
+    // Al hacer scroll: el arco crece hasta llenar la pantalla
+    // y las letras salen hacia fuera dibujando un arco
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', scrub: .8, pin: true, anticipatePin: 1, invalidateOnRefresh: true }
     });
-    gsap.to('.scroll-cue', { opacity: 0, scrollTrigger: { trigger: '.hero', start: 'top top', end: '15% top', scrub: true } });
+    tl.fromTo(stage, { clipPath: arch }, { clipPath: open, ease: 'power2.inOut', duration: 1, immediateRender: false }, 0)
+      .to(letters, {
+        x: i => (i - 1.5) * (phone ? 30 : 42) + 'vw',
+        y: i => -(2.2 - Math.abs(i - 1.5)) * 22 + 'vh',
+        rotation: i => (i - 1.5) * 38,
+        scale: 1.5, opacity: 0, ease: 'power2.in', duration: .75
+      }, 0)
+      .to('.intro-line, .intro-hint', { y: -30, opacity: 0, duration: .25 }, 0)
+      .to('.nav .brand', { opacity: 1, duration: .15 }, .85)
+      .call(enterHero, null, .7)
+      .to({}, { duration: .25 }); // un respiro con la portada abierta antes de seguir
+  }
+
+  // Al seguir bajando, la portada se aleja y la carta la tapa
+  if (!reduced) {
+    gsap.to(stage, {
+      scale: .92, opacity: .4, ease: 'none',
+      scrollTrigger: { trigger: '.catalog', start: 'top bottom', end: 'top top', scrub: true }
+    });
   }
 
   /* ---------------------------------------------------------------
@@ -275,15 +375,31 @@
   }));
 
   /* ---------------------------------------------------------------
-     E. HISTORIA: las palabras se encienden al hacer scroll
+     E. EL LOCAL: ilustración que se enciende y se mueve con el scroll
      --------------------------------------------------------------- */
-  const words = SplitText.create('#story-text', { type: 'words', wordsClass: 'word' });
+  $('#place-art').innerHTML = placeArtSVG();
   if (!reduced) {
-    gsap.to(words.words, {
-      opacity: 1, stagger: .05, ease: 'none',
-      scrollTrigger: { trigger: '#story-text', start: 'top 80%', end: 'bottom 45%', scrub: true }
+    const art = $('#place-art svg');
+    const q = sel => art.querySelectorAll(sel);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.place', start: 'top 65%' } });
+    tl.from('#place-art', { clipPath: 'inset(100% 0% 0% 0% round 50% 50% 0% 0%)', duration: 1.3, ease: 'power3.inOut' })
+      .from('.place-copy > *', { y: 34, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1 }, 0)
+      .from(q('.lights ellipse'), { opacity: 0, duration: .5, stagger: .18 }, '-=.4')
+      // El letrero parpadea al encenderse
+      .fromTo(q('.sign-halo'), { opacity: 0 }, { keyframes: [{ opacity: .9, duration: .06 }, { opacity: .1, duration: .1 }, { opacity: 1, duration: .05 }, { opacity: .25, duration: .14 }, { opacity: 1, duration: .35 }] }, '-=.2')
+      .from(q('.fridge-light, .bar-glow'), { opacity: .15, duration: .5 }, '<')
+      .from(q('.bottle'), { scaleY: 0, transformOrigin: '50% 100%', duration: .45, ease: 'back.out(2.4)', stagger: { each: .018, from: 'random' } }, '<')
+      .from(q('.pastry'), { scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(3)', stagger: .07 }, '-=.6')
+      .from(q('.layer-front'), { opacity: 0, duration: .8 }, .5);
+
+    // Parallax: cada capa se mueve distinto al hacer scroll
+    q('[data-depth]').forEach(g => {
+      const d = +g.dataset.depth;
+      gsap.fromTo(g, { y: d * 60 }, { y: -d * 60, ease: 'none', scrollTrigger: { trigger: '.place', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-    gsap.from('#historia-title', { y: 50, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.story', start: 'top 75%' } });
+    // Las plantas se mecen y el letrero tiembla de vez en cuando
+    gsap.to(q('.plant .leaves'), { rotation: 5, transformOrigin: '50% 100%', duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: .6 });
+    gsap.timeline({ repeat: -1, repeatDelay: 5, delay: 4 }).to(q('.sign-halo'), { opacity: .3, duration: .05 }).to(q('.sign-halo'), { opacity: 1, duration: .08 }).to(q('.sign-halo'), { opacity: .5, duration: .05 }).to(q('.sign-halo'), { opacity: 1, duration: .2 });
   }
 
   /* ---------------------------------------------------------------
@@ -309,7 +425,7 @@
   const pin = (o, label, cls, dx, dy) => {
     const g = document.createElementNS(svgNS, 'g');
     g.setAttribute('class', 'pin ' + cls);
-    g.innerHTML = `<circle class="ring" cx="${o.x}" cy="${o.y}" r="12"/><circle class="core" cx="${o.x}" cy="${o.y}" r="5"/><text x="${o.x + dx}" y="${o.y + dy}">${label}</text>`;
+    g.innerHTML = `<circle class="core" cx="${o.x}" cy="${o.y}" r="5"/><text x="${o.x + dx}" y="${o.y + dy}">${label}</text>`;
     $('#pins').appendChild(g);
     return g;
   };
@@ -322,10 +438,9 @@
   if (reduced) {
     steps.forEach(s => s.classList.add('is-on'));
   } else {
-    // Los anillos de los puntos laten
-    gsap.to('.pin .ring', { scale: 2.2, opacity: 0, duration: 1.8, ease: 'power1.out', repeat: -1, stagger: .4 });
     gsap.set(routes, { drawSVG: '0%' });
-    gsap.set([...pins], { opacity: 0, scale: 0, transformOrigin: 'center', transformBox: 'fill-box' });
+    // Cada punto crece desde su sitio exacto en el mapa
+    pins.forEach((p, k) => gsap.set(p, { opacity: 0, scale: 0, svgOrigin: `${ORIGINS[k].x} ${ORIGINS[k].y}` }));
 
     const mm = gsap.matchMedia();
     // Pantallas grandes: la sección se queda fija y avanzas por los 3 orígenes
@@ -335,7 +450,7 @@
           trigger: '.origins', start: 'top top', end: '+=220%', scrub: .6, pin: '.origins-pin',
           onUpdate: self => {
             const n = Math.min(2, Math.floor(self.progress * 3.2));
-            steps.forEach((s, k) => s.classList.toggle('is-on', k <= n && self.progress > .04));
+            steps.forEach((s, k) => { s.classList.toggle('is-on', k <= n && self.progress > .04); s.classList.toggle('is-current', k === n); });
           }
         }
       });
@@ -359,12 +474,56 @@
   /* ---------------------------------------------------------------
      G. VISÍTANOS: título, datos y mapa
      --------------------------------------------------------------- */
+  const S = window.STREET;
+  const street = $('#street');
+  street.setAttribute('viewBox', `0 0 ${S.w} ${S.h}`);
+  street.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const [px, py] = S.pin;
+  street.innerHTML = `
+    <rect class="m-land" width="${S.w}" height="${S.h}"/>
+    <path class="m-park" d="${S.park}"/>
+    <path class="m-water" d="${S.water}"/>
+    ${['path', 'service', 'minor', 'mid', 'major'].map(k => `<path class="m-road m-${k}" d="${S.roads[k] || ''}"/>`).join('')}
+    <path class="m-grand" d="${S.grand}"/>
+    <g class="m-labels">${S.labels.map((l, i) => `<path id="street-l${i}" d="${l.d}" fill="none"/><text><textPath href="#street-l${i}" startOffset="50%" text-anchor="middle">${l.name}</textPath></text>`).join('')}</g>
+    <text class="m-bay" x="${S.w * .78}" y="${S.h * .8}" text-anchor="middle">Bahía de Biscayne</text>
+    <g class="m-pin" transform="translate(${px} ${py})"><g class="m-pin-in">
+      <path d="M0 0 L-12 -20 H-58 a14 14 0 0 1 -14 -14 V-66 a14 14 0 0 1 14 -14 H58 a14 14 0 0 1 14 14 V-34 a14 14 0 0 1 -14 14 H12 Z"/>
+      <text x="0" y="-41" text-anchor="middle">BORA</text>
+      <circle r="6"/>
+    </g></g>`;
+
+  // Que el texto del mapa se lea igual de grande en cualquier pantalla
+  const fitMap = () => {
+    const r = street.getBoundingClientRect();
+    if (!r.width) return;
+    const k = Math.max(r.width / S.w, r.height / S.h); // escala del dibujo en pantalla
+    street.style.setProperty('--label', (13 / k).toFixed(1) + 'px');
+    $('.m-pin-in', street).setAttribute('transform', `scale(${Math.min(1.8, .8 / k).toFixed(2)})`);
+  };
+  const mapResize = new ResizeObserver(fitMap);
+  mapResize.observe(street);
+
+  if (!reduced) {
+    // Calles que se dibujan, agua y parques que aparecen y el pin que cae
+    gsap.set(street.querySelectorAll('.m-road'), { drawSVG: '0%' });
+    const mt = gsap.timeline({ scrollTrigger: { trigger: '.visit-map', start: 'top 80%' } });
+    mt.from('.visit-map', { clipPath: 'inset(18% 18% 18% 18% round 120px)', duration: 1.3, ease: 'power3.inOut' })
+      .from(street.querySelectorAll('.m-water, .m-park'), { opacity: 0, duration: .8 }, .3)
+      .to(street.querySelector('.m-major'), { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut' }, .4)
+      .from(street.querySelector('.m-grand'), { drawSVG: '0%', duration: 1.2, ease: 'power2.inOut' }, 1.2)
+      .to(street.querySelector('.m-mid'), { drawSVG: '100%', duration: 1.2, ease: 'power2.inOut' }, .6)
+      .to(street.querySelectorAll('.m-minor, .m-service, .m-path'), { drawSVG: '100%', duration: 1.8, ease: 'power1.inOut' }, .7)
+      .from(street.querySelectorAll('.m-labels text, .m-bay'), { opacity: 0, duration: .6, stagger: .08 }, 1.6)
+      .from('.m-pin', { y: -160, opacity: 0, duration: 1, ease: 'bounce.out' }, 1.5);
+    // Zoom suave mientras bajas
+    gsap.fromTo(street, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.visit-map', start: 'top bottom', end: 'bottom 60%', scrub: true } });
+  }
+
   if (!reduced) {
     const vt = SplitText.create('#visit-title', { type: 'words,chars', mask: 'words' });
     gsap.from(vt.chars, { yPercent: 105, duration: 1, ease: 'power4.out', stagger: .02, scrollTrigger: { trigger: '#visit-title', start: 'top 85%' } });
     gsap.from('.info-block', { y: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.visit-grid', start: 'top 80%' } });
-    gsap.from('.visit-map', { clipPath: 'inset(18% 18% 18% 18% round 120px)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: { trigger: '.visit-map', start: 'top 85%' } });
-    gsap.from('.map-pin', { y: -80, opacity: 0, duration: .9, ease: 'bounce.out', delay: .9, scrollTrigger: { trigger: '.visit-map', start: 'top 85%' } });
   }
 
   /* ---------------------------------------------------------------

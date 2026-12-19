@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bora · Bebidas frías y café en Coconut Grove, Miami</title>
-<meta name="claude:search" content="Web de prueba de una sola página para una cafetería imaginaria llamada Bora. Arriba eliges entre cuatro bebidas frías (iced matcha, iced coffee, shake de pistacho y de maracuyá) y cada una entra animada con sus ingredientes; después vienen la carta con filtros, la historia, un mapa de puntos con el origen del café y el té, y la dirección. Estilo oscuro y elegante con tipografía serif, vasos dibujados y colores que cambian con cada bebida.">
+<meta name="claude:search" content="Web de prueba de una sola página para una cafetería imaginaria llamada Bora. Arriba eliges entre cuatro bebidas frías (iced matcha, iced coffee, shake de pistacho y de maracuyá) y cada una entra animada con sus ingredientes; después vienen la carta con filtros, el local dibujado, una ilustración del local, un mapa de puntos con el origen del café y el té, y la dirección con un mapa de las calles. Empieza con el nombre en grande y entras por un arco. Estilo oscuro y elegante con tipografía serif, vasos dibujados y colores que cambian con cada bebida.">
 
 <meta name="description" content="Bora es una cafetería en Coconut Grove, Miami. Iced matcha, iced coffee, shakes de pistacho y maracuyá, cafés de Colombia y Kenia y tés de Shanghái.">
 <meta name="theme-color" content="#0e1610">
@@ -28,7 +28,13 @@
 
 <!-- ============ 1. PORTADA: 4 BEBIDAS DESTACADAS ============ -->
 <section class="hero" id="inicio" aria-labelledby="hero-name">
-  <div class="hero-stage">
+  <!-- Entrada: el nombre en grande. Al bajar, la portada se abre en forma de arco -->
+  <div class="intro" aria-hidden="true">
+    <p class="intro-name" id="intro-name">Bora</p>
+    <p class="intro-line">Bebidas frías y café · Coconut Grove, Miami</p>
+    <p class="intro-hint">Baja para entrar</p>
+  </div>
+  <div class="hero-stage" id="hero-stage">
     <!-- Texto gigante que se desliza por detrás -->
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
@@ -39,6 +45,15 @@
       <p class="hero-desc" id="hero-desc"></p>
       <h2 class="ing-title">Ingredientes</h2>
       <ul class="ing-list" id="hero-ing"></ul>
+      <div class="buy">
+        <p class="price"><span id="price">$5.75</span><span class="oz" id="oz">16 oz</span></p>
+        <div class="sizes" id="sizes" role="radiogroup" aria-label="Tamaño del batido">
+          <span class="size-glide" aria-hidden="true"></span>
+          <button type="button" role="radio" data-size="0">S</button>
+          <button type="button" role="radio" data-size="1">M</button>
+          <button type="button" role="radio" data-size="2">L</button>
+        </div>
+      </div>
       <a class="btn" href="#carta">Ver toda la carta</a>
     </div>
 
@@ -55,7 +70,6 @@
       <p class="pick-hint">Toca una bebida para verla</p>
     </div>
   </div>
-  <a class="scroll-cue" href="#carta" aria-label="Bajar a la carta"><span></span></a>
 </section>
 
 <!-- ============ 2. CATÁLOGO ============ -->
@@ -74,14 +88,22 @@
   <p class="note">Precios de ejemplo.</p>
 </section>
 
-<!-- ============ 3. HISTORIA Y ORIGEN ============ -->
-<section class="story" id="historia" aria-labelledby="historia-title">
-  <h2 class="section-title" id="historia-title">Nuestra historia</h2>
-  <p class="story-text" id="story-text">
-    Bora empezó con una barra pequeña y una idea sencilla: que una bebida fría se haga con el mismo cuidado que un buen espresso.
-    Molemos el café cada mañana, batimos el matcha a mano y exprimimos la fruta en el momento.
-    Buscamos cada ingrediente en su origen y lo traemos hasta Coconut Grove.
-  </p>
+<!-- ============ 3. EL LOCAL Y EL ORIGEN ============ -->
+<section class="place" id="historia" aria-labelledby="place-title">
+  <div class="place-copy">
+    <h2 class="place-title" id="place-title">Un rincón fresco en el Grove</h2>
+    <p class="place-text">Paredes blancas, madera clara y una nevera llena de jugos del día. Pide en la barra, siéntate y quédate el rato que quieras.</p>
+    <ul class="place-list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z"/><path d="M5 19 13 11"/></svg>Matcha batido a mano en la barra</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v3l2 3v12H8V9l2-3Z"/><path d="M8 13h8"/></svg>Jugos y shakes hechos cada día</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 6-9 9-9s7 3 9 9c-3 2-6 3-9 3s-6-1-9-3Z"/><path d="M9 7.5 10.5 17M15 7.5 13.5 17"/></svg>Pastelería recién horneada por la mañana</li>
+    </ul>
+    <a class="btn" href="#visitanos">Ven a vernos</a>
+  </div>
+  <figure class="place-art">
+    <div class="arch" id="place-art"></div>
+    <figcaption>Ilustración del local</figcaption>
+  </figure>
 </section>
 
 <section class="origins" id="origen" aria-labelledby="origen-title">
@@ -108,7 +130,7 @@
       <div class="info-block">
         <h3>Dirección</h3>
         <p>Grand Ave, Coconut Grove<br>Miami, FL 33133</p>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.7277,-80.2410" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.72817,-80.24102" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
       <div class="info-block">
         <h3>Horario</h3>
@@ -129,9 +151,8 @@
       </div>
     </div>
     <div class="visit-map">
-      <iframe title="Mapa de Bora en Coconut Grove" loading="lazy"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=-80.2475%2C25.7238%2C-80.2345%2C25.7316&amp;layer=mapnik&amp;marker=25.7277%2C-80.2410"></iframe>
-      <span class="map-pin" aria-hidden="true">Bora</span>
+      <svg class="street" id="street" role="img" aria-label="Mapa de Coconut Grove con Bora en Grand Avenue, cerca de la bahía de Biscayne"></svg>
+      <p class="map-credit">Datos del mapa: Overture Maps y OpenStreetMap</p>
     </div>
   </div>
 </section>
@@ -151,6 +172,8 @@
 <script src="vendor/DrawSVGPlugin.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="map-dots.js"></script>
+<script src="street-map.js"></script>
+<script src="place-art.js"></script>
 <script src="drinks.js"></script>
 <script src="main.js"></script>
 </body>

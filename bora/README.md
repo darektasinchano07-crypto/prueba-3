@@ -10,8 +10,10 @@ Dentro de esta carpeta, arranca un servidor sencillo y abre http://localhost:800
 
 ## Dónde se cambia cada cosa
 
-- `index.html`: los textos y las secciones, en orden (portada, carta, historia, origen, visítanos).
-- `drinks.js`: las bebidas. Las 4 destacadas están en `FEATURED` y la carta en `MENU`. Cambia nombres, ingredientes, colores y precios aquí.
+- `index.html`: los textos y las secciones, en orden (entrada con el nombre, portada, carta, el local, origen, visítanos).
+- `drinks.js`: las bebidas. Las 4 destacadas están en `FEATURED` (los batidos tienen tamaños S, M y L en `sizes`) y la carta en `MENU`. Cambia nombres, ingredientes, colores y precios aquí.
+- `place-art.js`: la ilustración del local.
+- `street-map.js`: los datos del mapa de calles de Coconut Grove.
 - `styles.css`: colores, tamaños y diseño. Los colores fijos están arriba, en `:root`.
 - `main.js`: las animaciones. Cada parte tiene un título (A, B, C…) que dice qué anima.
 
@@ -22,5 +24,6 @@ Precios, horario, teléfono, redes y dirección son de ejemplo.
 ## Librerías y fuentes
 
 - GSAP 3.15.1 con ScrollTrigger, Flip, SplitText y DrawSVG (licencia estándar gratuita de GSAP) y Lenis 1.3.32 (MIT), en `vendor/`.
-- Fuentes Bodoni Moda e Instrument Sans (SIL Open Font License), en `fonts/`.
+- Fuentes Unbounded (logo), Bodoni Moda e Instrument Sans (SIL Open Font License), en `fonts/`. Unbounded sustituye a Borsen, que es de pago: si tienes su archivo, cámbialo en `fonts/fonts.css`.
+- Mapa de calles con datos de Overture Maps (incluye OpenStreetMap, licencia ODbL).
 - Mapa de puntos generado con world-atlas (Natural Earth, dominio público).

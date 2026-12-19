@@ -19,3 +19,10 @@
   font-display: swap;
   src: url("bodoni-moda-italic.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url("unbounded.woff2") format("woff2");
+}
